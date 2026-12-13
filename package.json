@@ -19,6 +19,10 @@
     "api.schema.json",
     "release-manifest.json",
     "sbom.cdx.json",
+    "SUPPORT.md",
+    "API-STABILITY.md",
+    "BACKWARD-COMPATIBILITY.md",
+    "MIGRATION.md",
     "docs/"
   ],
   "scripts": {

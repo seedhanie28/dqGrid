@@ -82,6 +82,11 @@ const manifest = {
   aiIndex: 'llms-core-index.json',
   sbom: 'sbom.cdx.json',
   sourceMap: 'docs/source-map.md',
+  compatibilityMatrix: 'docs/COMPATIBILITY.md',
+  supportPolicy: 'SUPPORT.md',
+  apiStability: 'API-STABILITY.md',
+  backwardCompatibility: 'BACKWARD-COMPATIBILITY.md',
+  migrationGuide: 'MIGRATION.md',
   artifacts,
   pythonAssetTargets: [
     '../Release_2026.12.12_Python/dqgrid/assets',

@@ -52,6 +52,7 @@ $('#grid').dqGrid({
 - Build: `npm run build` (esbuild regenerates `dist/`).
 - Manifest: `release-manifest.json`; schema: `api.schema.json`; function index: `llms-core-index.json`.
 - SBOM: `sbom.cdx.json` in CycloneDX format.
+- Compatibility: `docs/COMPATIBILITY.md`; support: `SUPPORT.md`; stability: `API-STABILITY.md`; backward compatibility: `BACKWARD-COMPATIBILITY.md`; migration: `MIGRATION.md`.
 - Full local verification: `npm test` (CommonJS, security, smoke, and Chromium E2E).
 - CommonJS requires a browser-like DOM and jQuery loaded before `require('dqgrid')`.
 - PHP CI verification: `composer validate`, `php -l`, and `tests/php-bridge.test.php`.

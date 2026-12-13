@@ -99,6 +99,8 @@ The readable source of truth is `src/dqgrid-core.js`. Run `npm run build` to reg
 
 The canonical release map is [docs/source-map.md](docs/source-map.md). The machine-readable release metadata is [release-manifest.json](release-manifest.json), and the configuration contract is [api.schema.json](api.schema.json).
 
+Compatibility, support, API stability, backward compatibility, and migration status are documented in [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md), [SUPPORT.md](SUPPORT.md), [API-STABILITY.md](API-STABILITY.md), [BACKWARD-COMPATIBILITY.md](BACKWARD-COMPATIBILITY.md), and [MIGRATION.md](MIGRATION.md).
+
 Remote mode accepts `remote.timeout` (default 15 seconds) and `remote.headers`; requests are aborted when replaced, stale responses are ignored, and responses must contain an array in `data` or `rows`.
 
 ---
