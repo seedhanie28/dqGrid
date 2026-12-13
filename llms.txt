@@ -54,5 +54,6 @@ $('#grid').dqGrid({
 - SBOM: `sbom.cdx.json` in CycloneDX format.
 - Compatibility: `docs/COMPATIBILITY.md`; support: `SUPPORT.md`; stability: `API-STABILITY.md`; backward compatibility: `BACKWARD-COMPATIBILITY.md`; migration: `MIGRATION.md`.
 - Full local verification: `npm test` (CommonJS, security, smoke, and Chromium E2E).
+- Python source/CI: `python/` and `tests/python/`; build with `python -m build --no-isolation python`.
 - CommonJS requires a browser-like DOM and jQuery loaded before `require('dqgrid')`.
 - PHP CI verification: `composer validate`, `php -l`, and `tests/php-bridge.test.php`.

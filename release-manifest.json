@@ -20,6 +20,11 @@
   "apiStability": "API-STABILITY.md",
   "backwardCompatibility": "BACKWARD-COMPATIBILITY.md",
   "migrationGuide": "MIGRATION.md",
+  "python": {
+    "source": "python",
+    "version": "2026.12.12.2",
+    "buildCommand": "python -m build --no-isolation python"
+  },
   "artifacts": [
     {
       "path": "dist/dqgrid-core.js",
@@ -78,6 +83,7 @@
     }
   ],
   "pythonAssetTargets": [
+    "python/dqgrid/assets",
     "../Release_2026.12.12_Python/dqgrid/assets",
     "../bridges/python/dqgrid/assets"
   ],

@@ -33,6 +33,9 @@ dqGrid/
 │   └── dqgrid-compat.js        # Optional self-cleaning preflight checker
 ├── src/
 │   └── dqgrid-core.js          # Readable core source
+├── python/                     # Tracked Python package source and CI target
+│   ├── dqgrid/
+│   └── pyproject.toml
 ├── scripts/
 │   └── minify.js               # esbuild build from src/dqgrid-core.js
 ├── tests/
@@ -95,7 +98,7 @@ dom.window.jQuery = require('jquery');
 const dqGrid = require('dqgrid');
 ```
 
-The readable source of truth is `src/dqgrid-core.js`. Run `npm run build` to regenerate all JavaScript/CSS distribution files, the release manifest, and the AI function index with esbuild. Run `npm test` for version, CommonJS, security, smoke, compatibility-preflight, and Chromium E2E checks. PHP CI additionally runs Composer validation, PHP lint, and the PHP bridge security regression test.
+The readable JavaScript source of truth is `src/dqgrid-core.js`; the tracked Python package source is `python/`. Run `npm run build` to regenerate all JavaScript/CSS distribution files, the release manifest, and the AI function index with esbuild. Run `npm test` for version, CommonJS, security, smoke, compatibility-preflight, and Chromium E2E checks. Python CI builds/tests `python/`, while PHP CI runs Composer validation, PHP lint, and the PHP bridge security regression test.
 
 The canonical release map is [docs/source-map.md](docs/source-map.md). The machine-readable release metadata is [release-manifest.json](release-manifest.json), and the configuration contract is [api.schema.json](api.schema.json).
 

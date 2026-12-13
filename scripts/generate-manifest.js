@@ -17,6 +17,11 @@ function lineNumber(source, index) {
 
 const sourcePath = 'src/dqgrid-core.js';
 const source = fs.readFileSync(path.join(root, sourcePath), 'utf8');
+const pythonProjectPath = 'python/pyproject.toml';
+const pythonProject = fs.existsSync(path.join(root, pythonProjectPath))
+  ? fs.readFileSync(path.join(root, pythonProjectPath), 'utf8')
+  : '';
+const pythonVersionMatch = pythonProject.match(/^version\s*=\s*"([^"]+)"/m);
 const functions = [];
 const fnRe = /dqGrid\.prototype\.([A-Za-z0-9_$]+)\s*=\s*function/g;
 let match;
@@ -87,8 +92,14 @@ const manifest = {
   apiStability: 'API-STABILITY.md',
   backwardCompatibility: 'BACKWARD-COMPATIBILITY.md',
   migrationGuide: 'MIGRATION.md',
+  python: {
+    source: 'python',
+    version: pythonVersionMatch ? pythonVersionMatch[1] : null,
+    buildCommand: 'python -m build --no-isolation python'
+  },
   artifacts,
   pythonAssetTargets: [
+    'python/dqgrid/assets',
     '../Release_2026.12.12_Python/dqgrid/assets',
     '../bridges/python/dqgrid/assets'
   ],

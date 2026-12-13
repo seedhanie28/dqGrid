@@ -35,3 +35,19 @@ jobs:
       - run: php -l integrations/php/dqGrid.php
       - run: php -l integrations/php/Laravel/dqGridServiceProvider.php
       - run: php tests/php-bridge.test.php
+
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.8', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: python -m pip install --upgrade pip build twine
+      - run: python -m unittest discover -s tests/python -p 'test_*.py'
+      - run: python -m build --no-isolation --outdir "$RUNNER_TEMP/dqgrid-python-dist" python
+      - run: python -m twine check "$RUNNER_TEMP/dqgrid-python-dist"/*

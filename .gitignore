@@ -12,6 +12,7 @@ npm-debug.log*
 __pycache__/
 *.py[cod]
 *.egg-info/
+.tmp-python-dist/
 bridges/dash/build/
 bridges/dash/dist/
 

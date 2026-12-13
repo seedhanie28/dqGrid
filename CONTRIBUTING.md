@@ -2,12 +2,20 @@
 
 ## Source and generated files
 
-The source of truth for the JavaScript engine is `src/dqgrid-core.js`. Do not hand-edit generated core files in `dist/` or Python assets. Run:
+The source of truth for the JavaScript engine is `src/dqgrid-core.js`, and the tracked Python package source is `python/`. Do not hand-edit generated core files in `dist/` or copied Python assets. Run:
 
 ```bash
 npm install
 npm run build
 npm test
+```
+
+For Python changes, run:
+
+```bash
+python -m unittest discover -s tests/python -p 'test_*.py'
+python -m build --no-isolation --outdir .tmp-python-dist python
+python -m twine check .tmp-python-dist/*
 ```
 
 The build uses esbuild. The test suite covers version consistency, CommonJS, security regressions, prototype-like grouping/pivot keys, remote request races, compatibility preflight, jQuery non-conflict, 1M-row smoke behavior, and Chromium E2E.

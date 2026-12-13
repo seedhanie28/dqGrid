@@ -12,6 +12,8 @@ const index = JSON.parse(fs.readFileSync(path.join(root, 'llms-core-index.json')
 
 assert.strictEqual(manifest.sourceOfTruth, 'src/dqgrid-core.js');
 assert.strictEqual(manifest.apiSchema, 'api.schema.json');
+assert.strictEqual(manifest.python.source, 'python');
+assert.strictEqual(manifest.python.version, '2026.12.12.2');
 assert.strictEqual(index.sourceOfTruth, manifest.sourceOfTruth);
 assert(schema.properties.remote, 'schema should describe remote options');
 assert(schema.properties.pivot, 'schema should describe pivot options');
@@ -25,7 +27,9 @@ for (const artifact of manifest.artifacts) {
 }
 
 const pythonAssets = path.join(root, '..', 'Release_2026.12.12_Python', 'dqgrid', 'assets');
-if (fs.existsSync(pythonAssets)) {
+const pythonAssetTargets = [path.join(root, 'python', 'dqgrid', 'assets'), pythonAssets];
+for (const pythonAssets of pythonAssetTargets) {
+  if (!fs.existsSync(pythonAssets)) continue;
   for (const name of ['dqgrid-core.js', 'dqgrid.js', 'dqgrid.css', 'jquery.min.js']) {
     const distHash = crypto.createHash('sha256').update(fs.readFileSync(path.join(root, 'dist', name))).digest('hex');
     const pythonHash = crypto.createHash('sha256').update(fs.readFileSync(path.join(pythonAssets, name))).digest('hex');
