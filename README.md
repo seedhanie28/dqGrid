@@ -5,6 +5,7 @@
 **dqGrid** is a lightweight, plug-and-play jQuery data grid library (`dqgrid.js` + `dqgrid-core.js` + `dqgrid.css`) featuring virtual scrolling (1M–2M+ rows), Excel-style Pivot Tables, interactive Row Grouping & Subtotals, Count Distinct, Date/Numeric/IN/Between Popover Filters, Auto-Populate from JSON, 10 Color Schemes, and zero-dependency Styled `.xlsx` Export.
 
 - **Current Version:** `2026.12.12`
+- **GitHub Repository & Full Docs:** [github.com/seedhanie28/dqGrid](https://github.com/seedhanie28/dqGrid) *(check the repo for interactive demos, PHP Laravel/CodeIgniter integration, and full changelog)*
 - **jQuery Compatibility:** `1.8.x – 4.x` (supports modern browsers down to Windows 7 Chrome 109 & IE11)
 - **Themes:** `fluent` (BlueLight), `bootstrap`, `tailwind`, `jquery-ui`
 - **Color Schemes:** `fluent-blue`, `slate`, `teal`, `emerald`, `indigo`, `cyan`, `violet`, `amber`, `rose`, `graphite` (or any custom `accentColor` hex)
@@ -44,18 +45,17 @@ dqGrid/
 
 ---
 
-## Quick Start (Online or 100% Offline)
+## Quick Start (Zero-Dependency or Existing jQuery)
 
-Place `dqgrid.css`, `dqgrid.js`, and `dqgrid-core.js` in the same folder (`vendor/dqgrid/`), then attach `dqgrid.css` and `dqgrid.js`:
+Place `dqgrid.min.css`, `dqgrid.min.js`, and `dqgrid-core.js` in the same folder (`vendor/dqgrid/`), or load from CDN. Works **100% offline** even if jQuery is not installed (jQuery 3.7.1 MIT fallback is conditionally bundled inside `dqgrid-core.js` and only runs if `window.jQuery` is missing):
 
 ```html
-<link rel="stylesheet" href="vendor/dqgrid/dqgrid.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/dqgrid@2026.12.12/dist/dqgrid.min.css">
 <div id="my-grid"></div>
 
-<script src="vendor/dqgrid/jquery.min.js"></script>
-<script src="vendor/dqgrid/dqgrid.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dqgrid@2026.12.12/dist/dqgrid.min.js"></script>
 <script>
-  $('#my-grid').dqGrid({
+  dqGrid.mount('#my-grid', {
     theme: 'fluent',
     colorScheme: 'fluent-blue',
     autoColumns: true,
@@ -66,6 +66,8 @@ Place `dqgrid.css`, `dqgrid.js`, and `dqgrid-core.js` in the same folder (`vendo
   });
 </script>
 ```
+
+*(If your project already loads jQuery `1.8.x – 4.x`, `$('#my-grid').dqGrid({...})` also works with zero conflict.)*
 
 ---
 

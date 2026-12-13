@@ -25,6 +25,7 @@ class dqGrid
         'assetPath' => '/vendor/dqgrid',
         'includeAssets' => true,
         'includeJquery' => false,
+        'autoJquery' => true,
         'jqueryCdn' => 'https://code.jquery.com/jquery-3.7.1.min.js',
         'theme' => 'fluent',
         'colorScheme' => 'fluent-blue',
@@ -126,6 +127,7 @@ class dqGrid
         $assetPath = rtrim((string) ($merged['assetPath'] ?? '/vendor/dqgrid'), '/');
         $includeAssets = !empty($merged['includeAssets']);
         $includeJquery = !empty($merged['includeJquery']);
+        $autoJquery = !empty($merged['autoJquery']);
         $jqueryCdn = (string) ($merged['jqueryCdn'] ?? 'https://code.jquery.com/jquery-3.7.1.min.js');
         $gridId = (string) ($merged['id'] ?? ('dqgrid_' . substr(md5(uniqid('', true)), 0, 8)));
 
@@ -135,6 +137,7 @@ class dqGrid
             $merged['assetPath'],
             $merged['includeAssets'],
             $merged['includeJquery'],
+            $merged['autoJquery'],
             $merged['jqueryCdn']
         );
 
@@ -149,17 +152,25 @@ class dqGrid
             $configJson = '{}';
         }
 
+        $safeId = htmlspecialchars($gridId, ENT_QUOTES, 'UTF-8');
         $out = '';
         if ($includeAssets && !self::$assetsPrinted) {
             self::$assetsPrinted = true;
             $out .= '<link rel="stylesheet" href="' . htmlspecialchars($assetPath . '/dqgrid.css', ENT_QUOTES, 'UTF-8') . '">' . "\n";
             if ($includeJquery) {
                 $out .= '<script src="' . htmlspecialchars($jqueryCdn, ENT_QUOTES, 'UTF-8') . '"></script>' . "\n";
+                $out .= '<script src="' . htmlspecialchars($assetPath . '/dqgrid.js', ENT_QUOTES, 'UTF-8') . '"></script>' . "\n";
+            } elseif ($autoJquery) {
+                $jsUrl = json_encode($assetPath . '/dqgrid.js');
+                $jqUrl = json_encode($jqueryCdn);
+                $out .= '<div id="' . $safeId . '"></div>' . "\n";
+                $out .= "<script>\n(function(w){\n  function ls(u,cb){var s=document.createElement('script');s.src=u;s.onload=cb;document.head.appendChild(s);}\n  function boot(){ if(w.jQuery && w.jQuery.fn && w.jQuery.fn.dqGrid){ w.jQuery(function(\$){ \$('#{$safeId}').dqGrid({$configJson}); }); } else { ls({$jsUrl}, function(){ w.jQuery(function(\$){ \$('#{$safeId}').dqGrid({$configJson}); }); }); } }\n  if (w.jQuery) boot(); else ls({$jqUrl}, boot);\n})(window);\n</script>\n";
+                return $out;
+            } else {
+                $out .= '<script src="' . htmlspecialchars($assetPath . '/dqgrid.js', ENT_QUOTES, 'UTF-8') . '"></script>' . "\n";
             }
-            $out .= '<script src="' . htmlspecialchars($assetPath . '/dqgrid.js', ENT_QUOTES, 'UTF-8') . '"></script>' . "\n";
         }
 
-        $safeId = htmlspecialchars($gridId, ENT_QUOTES, 'UTF-8');
         $out .= '<div id="' . $safeId . '"></div>' . "\n";
         $out .= "<script>\n(function(\$) {\n  \$(function() {\n    \$('#" . $safeId . "').dqGrid(" . $configJson . ");\n  });\n})(jQuery);\n</script>\n";
 

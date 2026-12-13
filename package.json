@@ -1,6 +1,6 @@
 {
   "name": "dqgrid",
-  "version": "2026.12.12",
+  "version": "2026.12.12-a",
   "description": "Lightweight, plug-and-play jQuery Data Grid (Virtual Scroll 1M-2M+ rows, Pivot, Grouping, Subtotals, Count Distinct, Date/In/Between Filter, Styled XLSX Export).",
   "main": "dist/dqgrid.js",
   "style": "dist/dqgrid.min.css",

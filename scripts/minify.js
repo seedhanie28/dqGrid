@@ -92,8 +92,12 @@ function minifyJS(code) {
   return out;
 }
 
-const banner = '/*! dqGrid Core v2026.12.12 | (c) 2026 Dani Anggoro P | Apache-2.0 */\n';
-const min = banner + minifyJS(src);
+const banner = '/*! dqGrid Core v2026.12.12 | (c) 2026 Dani Anggoro P | Apache-2.0 | Includes jQuery v3.7.1 (MIT) fallback */\n';
+const jqPath = path.join(root, 'src', 'vendor', 'jquery.min.js');
+const jqFallback = fs.existsSync(jqPath)
+  ? 'if(typeof window!=="undefined"&&!window.jQuery){\n' + fs.readFileSync(jqPath, 'utf8') + '\n}\n'
+  : '';
+const min = banner + jqFallback + minifyJS(src);
 fs.writeFileSync(outPath, min, 'utf8');
 console.log('Core JS Original:', src.length, 'bytes -> Minified:', min.length, 'bytes');
 

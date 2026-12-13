@@ -1,5 +1,5 @@
 /*!
- * dqGrid Loader v2026.08.01 | (c) 2026 Dani Anggoro P | Apache-2.0
+ * dqGrid Loader v2026.12.12 | (c) 2026 Dani Anggoro P | Apache-2.0
  * Attach this file in HTML; dqgrid-core.js must reside in the same directory.
  */
 (function (global, $) {
@@ -23,30 +23,44 @@
     return;
   }
 
-  if (!$) {
-    throw new Error('dqGrid requires jQuery (1.8.x - 4.x).');
-  }
-
   // If dqgrid-core.js was already loaded manually before dqgrid.js
   if (global.dqGrid && global.dqGrid.__owner) {
     verifyCore();
+    if (!global.dqGrid.mount) {
+      global.dqGrid.mount = function (target, opts) {
+        return global.jQuery(target).dqGrid(opts);
+      };
+    }
     return;
   }
 
   // Queue calls while dqgrid-core.js loads from the same folder
-  var queue = [];
+  var jqQueue = [];
+  var mountQueue = [];
   var realPlugin = null;
 
-  global.dqGrid = { VERSION: '2026.08.01', _loading: true };
-
-  $.fn.dqGrid = function () {
-    if (realPlugin) {
-      return realPlugin.apply(this, arguments);
+  global.dqGrid = {
+    VERSION: '2026.12.12',
+    _loading: true,
+    mount: function (target, opts) {
+      if (realPlugin && global.jQuery) {
+        return global.jQuery(target).dqGrid(opts);
+      }
+      mountQueue.push({ target: target, opts: opts });
+      return null;
     }
-    var args = Array.prototype.slice.call(arguments);
-    queue.push({ ctx: this, args: args });
-    return this;
   };
+
+  if ($ && $.fn) {
+    $.fn.dqGrid = function () {
+      if (realPlugin) {
+        return realPlugin.apply(this, arguments);
+      }
+      var args = Array.prototype.slice.call(arguments);
+      jqQueue.push({ ctx: this, args: args });
+      return this;
+    };
+  }
 
   function resolveBaseDir() {
     var cur = document.currentScript;
@@ -70,11 +84,18 @@
 
   s.onload = function () {
     verifyCore();
-    realPlugin = $.fn.dqGrid;
-    for (var i = 0; i < queue.length; i++) {
-      realPlugin.apply(queue[i].ctx, queue[i].args);
+    realPlugin = global.jQuery && global.jQuery.fn && global.jQuery.fn.dqGrid;
+    global.dqGrid.mount = function (target, opts) {
+      return global.jQuery(target).dqGrid(opts);
+    };
+    for (var i = 0; i < jqQueue.length; i++) {
+      realPlugin.apply(jqQueue[i].ctx, jqQueue[i].args);
     }
-    queue.length = 0;
+    jqQueue.length = 0;
+    for (var j = 0; j < mountQueue.length; j++) {
+      global.jQuery(mountQueue[j].target).dqGrid(mountQueue[j].opts);
+    }
+    mountQueue.length = 0;
   };
 
   s.onerror = function () {
