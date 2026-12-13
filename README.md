@@ -1,4 +1,6 @@
-# dqGrid
+<p align="left">
+  <img src="https://raw.githubusercontent.com/seedhanie28/dqGrid/main/assets/dqgrid-logo.jpg" alt="dqGrid" width="240">
+</p>
 
 **dqGrid** is a lightweight, plug-and-play jQuery data grid library (`dqgrid.js` + `dqgrid-core.js` + `dqgrid.css`) featuring virtual scrolling (1M–2M+ rows), Excel-style Pivot Tables, interactive Row Grouping & Subtotals, Count Distinct, Date/Numeric/IN/Between Popover Filters, Auto-Populate from JSON, 10 Color Schemes, and zero-dependency Styled `.xlsx` Export.
 
