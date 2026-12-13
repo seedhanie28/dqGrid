@@ -52,3 +52,4 @@ $('#grid').dqGrid({
 - Build: `npm run build` (esbuild regenerates `dist/`).
 - Full local verification: `npm test` (CommonJS, security, smoke, and Chromium E2E).
 - CommonJS requires a browser-like DOM and jQuery loaded before `require('dqgrid')`.
+- PHP CI verification: `composer validate`, `php -l`, and `tests/php-bridge.test.php`.
