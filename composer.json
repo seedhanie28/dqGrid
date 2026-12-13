@@ -1,0 +1,40 @@
+{
+  "name": "seedhanie28/dqgrid",
+  "homepage": "https://github.com/seedhanie28/dqGrid",
+  "description": "jQuery data grid with virtual scrolling, pivoting, grouping, subtotals, summaries, styled XLSX export, and PHP framework bridges.",
+  "type": "library",
+  "license": "Apache-2.0",
+  "keywords": [
+    "datagrid",
+    "jquery",
+    "table",
+    "pivot",
+    "excel",
+    "xlsx",
+    "laravel",
+    "codeigniter",
+    "dqgrid"
+  ],
+  "authors": [
+    {
+      "name": "Dani Anggoro P",
+      "role": "Creator & Maintainer"
+    }
+  ],
+  "require": {
+    "php": ">=7.4"
+  },
+  "autoload": {
+    "psr-4": {
+      "dqGrid\\": "integrations/php/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "dqGrid\\Laravel\\dqGridServiceProvider"
+      ]
+    }
+  },
+  "minimum-stability": "stable"
+}

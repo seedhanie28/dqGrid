@@ -1,0 +1,20 @@
+# OS & Editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+bridges/dash/build/
+bridges/dash/dist/
+
+# PHP / Composer
+vendor/
+composer.lock

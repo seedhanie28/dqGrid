@@ -1,0 +1,95 @@
+# dqGrid
+
+**dqGrid** is a lightweight, plug-and-play jQuery data grid library (`dqgrid.js` + `dqgrid-core.js` + `dqgrid.css`) featuring virtual scrolling (1M–2M+ rows), Excel-style Pivot Tables, interactive Row Grouping & Subtotals, Count Distinct, Date/Numeric/IN/Between Popover Filters, Auto-Populate from JSON, 10 Color Schemes, and zero-dependency Styled `.xlsx` Export.
+
+- **Current Version:** `2026.12.12`
+- **jQuery Compatibility:** `1.8.x – 4.x` (supports modern browsers down to Windows 7 Chrome 109 & IE11)
+- **Themes:** `fluent` (BlueLight), `bootstrap`, `tailwind`, `jquery-ui`
+- **Color Schemes:** `fluent-blue`, `slate`, `teal`, `emerald`, `indigo`, `cyan`, `violet`, `amber`, `rose`, `graphite` (or any custom `accentColor` hex)
+
+---
+
+## Folder Structure
+
+```text
+dqGrid/
+├── assets/
+│   ├── dqgrid-logo.jpg
+│   ├── dqgrid-loader.gif
+│   └── dqgrid-loader.svg
+├── integrations/
+│   └── php/                    # Native PHP, Laravel (ServiceProvider), CodeIgniter 3/4
+├── dist/
+│   ├── dqgrid.css
+│   ├── dqgrid.min.css
+│   ├── dqgrid.js               # Entry loader + integrity guard (dev)
+│   ├── dqgrid.min.js           # Minified entry loader + integrity guard (CDN / production)
+│   ├── dqgrid-core.js          # Minified core engine (keep in same folder)
+│   └── dqgrid-compat.js        # Optional self-cleaning preflight checker
+├── src/
+│   └── dqgrid-core.js          # Readable core source
+├── scripts/
+│   └── minify.js               # Builds dist/dqgrid-core.js & dist/dqgrid.min.css
+├── tests/
+│   └── smoke.test.js           # Zero-dependency Node.js smoke tests
+├── demo/
+│   ├── index.html              # Docs & interactive examples portal
+│   └── studio.html             # Interactive Studio & 2M-row stress test
+├── llms.txt                    # Compact AI quick-reference spec
+├── CHANGELOG.md
+└── README.md
+```
+
+---
+
+## Quick Start (Online or 100% Offline)
+
+Place `dqgrid.css`, `dqgrid.js`, and `dqgrid-core.js` in the same folder (`vendor/dqgrid/`), then attach `dqgrid.css` and `dqgrid.js`:
+
+```html
+<link rel="stylesheet" href="vendor/dqgrid/dqgrid.css">
+<div id="my-grid"></div>
+
+<script src="vendor/dqgrid/jquery.min.js"></script>
+<script src="vendor/dqgrid/dqgrid.js"></script>
+<script>
+  $('#my-grid').dqGrid({
+    theme: 'fluent',
+    colorScheme: 'fluent-blue',
+    autoColumns: true,
+    data: [
+      { id: 1, name: 'Dani', department: 'Engineering', score: 100, joined_date: '2026-08-01' },
+      { id: 2, name: 'Airi Satou', department: 'Finance', score: 94, joined_date: '2026-08-05' }
+    ]
+  });
+</script>
+```
+
+---
+
+## Core Options
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `theme` | `string` | `'bootstrap'` | `'fluent'`, `'bootstrap'`, `'tailwind'`, or `'jquery-ui'`. |
+| `colorScheme` | `string` | `''` | 10 presets (`'fluent-blue'`, `'slate'`, `'teal'`, `'emerald'`, `'indigo'`, `'cyan'`, `'violet'`, `'amber'`, `'rose'`, `'graphite'`). |
+| `accentColor` | `string` | `''` | Custom hex color (e.g. `'#0d9488'`) with auto-generated tint gradations. |
+| `height` | `number\|string` | `400` | Grid container height (`px` if number). |
+| `virtualScroll` | `boolean` | `true` | `true` for virtual scroll (1M–2M+ rows); `false` for paginated mode. |
+| `autoColumns` | `boolean` | `true` | Auto-builds columns & detects numbers / ISO dates when `columns` is omitted. |
+| `searchMode` | `string` | `'none'` | `'none'`, `'column-picker'`, `'global'`, or `'both'`. |
+| `columnFilter` | `string\|boolean` | `'popover'` | `'popover'` (Text/Number/Date with `Between` & `In`), `'row'`, or `false`. |
+| `headerMenu` | `boolean` | `true` | Header `⋮` menu (Sort, Pin, Autosize, Group, Move Left/Right, Reset). |
+| `sortable` | `boolean` | `true` | Click to sort; `Shift + Click` for multi-column sorting. |
+| `resizable` | `boolean` | `true` | Drag column header right edge to resize width. |
+| `colVis` | `boolean` | `false` | Show `Columns` visibility toggle dropdown in toolbar. |
+| `rowSelect` | `string` | `'none'` | `'none'`, `'single'`, or `'multi'` (adds checkbox Select All column). |
+| `copyable` / `copyMenu` | `boolean` | `true` | `Ctrl+C` copy + DBeaver-style `⋯` menu (Copy with Headers / Data / Column Names). |
+| `groupable` / `groupMode` | `boolean` | `false` | Show `Group` toggle button & drag-to-group panel. |
+| `groupBy` | `string\|string[]` | `''` | Field(s) to group rows by. |
+| `groupSubtotal` / `subtotalMode` | `boolean` / `string` | `false` / `'group'` | Subtotal per `'group'` or per `'page'` (paginated). |
+| `footerSummary` | `boolean` | `false` | Show sticky `TOTAL` row at bottom. |
+| `export` | `object` | `{ enabled: false, ... }` | Split Download Button (`defaultFormat: 'csv' \| 'json' \| 'excel' \| 'parquet'`, `fileName`, `sheetName`, `handlers`). |
+| `pivot` | `object` | `{ enabled: false, ... }` | Excel-style Pivot side panel (multi-level Rows, Columns, Values + `COUNT DISTINCT`). |
+| `stateSave` | `boolean` | `false` | Persist `pageSize`, `sortModel`, `colFilters`, and `hiddenCols` in `localStorage`. |
+

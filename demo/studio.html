@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>dqGrid v2026.08.01 — Interactive Studio &amp; Benchmark</title>
+  <link rel="stylesheet" href="../dist/dqgrid.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      margin: 0;
+      padding: 14px 18px;
+      background: #f3f5f8;
+      color: #1f2937;
+    }
+    .studio-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .studio-title h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .studio-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .studio-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .studio-nav a {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 6px;
+      color: #4b5563;
+      background: #e5e7eb;
+    }
+    .studio-nav a.active {
+      background: #0f6cbd;
+      color: #fff;
+    }
+    .studio-compat {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+    .studio-compat.warn {
+      background: #fef9c3;
+      color: #854d0e;
+      border-color: #fde047;
+    }
+    .studio-title p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    /* 3-Column Studio Layout */
+    .studio-layout {
+      display: grid;
+      grid-template-columns: 265px minmax(0, 1fr) 340px;
+      gap: 12px;
+      align-items: start;
+    }
+    @media (max-width: 1180px) {
+      .studio-layout { grid-template-columns: 250px minmax(0, 1fr); }
+      .studio-code-panel { grid-column: 1 / -1; }
+    }
+    @media (max-width: 760px) {
+      .studio-layout { grid-template-columns: 1fr; }
+    }
+
+    .studio-panel {
+      background: #ffffff;
+      border: 1px solid #e1e5ea;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .studio-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      background: #fafbfc;
+      border-bottom: 1px solid #e1e5ea;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+    .studio-panel-body {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 12px;
+    }
+    .ctrl-group-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #6b7280;
+      margin-top: 4px;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 7px;
+    }
+    .ctrl-group-title:first-child {
+      margin-top: 0;
+      border-top: none;
+      padding-top: 0;
+    }
+    .ctrl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ctrl-row label {
+      font-weight: 500;
+      color: #374151;
+    }
+    .ctrl-row select {
+      width: 132px;
+      height: 27px;
+      padding: 2px 6px;
+      font-size: 11.5px;
+      border: 1px solid #d1d5db;
+      border-radius: 5px;
+      background: #fff;
+    }
+    .btn-rebuild {
+      width: 100%;
+      height: 32px;
+      margin-top: 4px;
+      border: none;
+      border-radius: 6px;
+      background: #0f6cbd;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-rebuild:hover { background: #115ea3; }
+    .btn-rebuild:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Center Grid Box */
+    .demo-grid-box {
+      position: relative;
+    }
+    .demo-status {
+      margin-top: 8px;
+      padding: 6px 10px;
+      background: #fff;
+      border: 1px solid #e1e5ea;
+      border-radius: 6px;
+      font-size: 11.5px;
+      color: #4b5563;
+    }
+
+    /* Loader Overlay */
+    .demo-init-loader {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(2px);
+      border-radius: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .demo-init-loader.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .demo-init-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 18px 28px;
+      background: #fff;
+      border: 1px solid #e1e5ea;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    }
+    .demo-init-card strong { font-size: 13.5px; color: #1f2937; }
+    .demo-init-card span { font-size: 11.5px; color: #6b7280; }
+    .demo-progress-track {
+      width: 200px;
+      height: 5px;
+      background: #e9ecef;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .demo-progress-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff8a00, #e53e4b, #b0105a);
+      transition: width 0.08s linear;
+    }
+
+    /* Right Live Code Panel */
+    .code-pre {
+      margin: 0;
+      padding: 10px 12px;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      line-height: 1.5;
+      overflow: auto;
+      max-height: 515px;
+    }
+    .btn-copy {
+      height: 24px;
+      padding: 0 9px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      background: #fff;
+      cursor: pointer;
+    }
+    .btn-copy:hover { background: #f3f4f6; }
+  </style>
+</head>
+<body>
+  <div class="studio-header">
+    <div class="studio-title">
+      <h1>dqGrid Studio <span class="studio-badge">v2026.08.01</span></h1>
+      <p>jQuery Data Grid &bull; Virtual Scrolling &bull; Grouping &amp; Subtotals &bull; Pivot &bull; CSV/JSON Export</p>
+    </div>
+    <div class="studio-nav">
+      <a href="index.html">Examples</a>
+      <a href="studio.html" class="active">dqGrid Studio</a>
+    </div>
+    <div class="studio-compat" id="compat-badge">Checking compatibility...</div>
+  </div>
+
+  <div class="studio-layout">
+    <!-- LEFT: Feature Controls -->
+    <aside class="studio-panel">
+      <div class="studio-panel-head">
+        <span>Features &amp; Options</span>
+      </div>
+      <div class="studio-panel-body">
+        <div class="ctrl-group-title">Dataset &amp; Theme</div>
+        <div class="ctrl-row">
+          <label for="ctrl-rows">Rows</label>
+          <select id="ctrl-rows">
+            <option value="1000">1,000</option>
+            <option value="50000" selected>50,000</option>
+            <option value="250000">250,000</option>
+            <option value="1000000">1,000,000 (1M)</option>
+            <option value="2000000">2,000,000 (2M)</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <label for="ctrl-theme">Theme</label>
+          <select id="ctrl-theme">
+            <option value="fluent" selected>fluent (BlueLight)</option>
+            <option value="bootstrap">bootstrap</option>
+            <option value="tailwind">tailwind</option>
+            <option value="jquery-ui">jquery-ui</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <label for="ctrl-scheme">Color Scheme</label>
+          <select id="ctrl-scheme">
+            <option value="fluent-blue" selected>Fluent Blue</option>
+            <option value="slate">Slate</option>
+            <option value="teal">Teal</option>
+            <option value="emerald">Emerald</option>
+            <option value="indigo">Indigo</option>
+            <option value="cyan">Cyan</option>
+            <option value="violet">Violet</option>
+            <option value="amber">Amber</option>
+            <option value="rose">Rose</option>
+            <option value="graphite">Graphite</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <label for="ctrl-vscroll">Scroll Mode</label>
+          <select id="ctrl-vscroll">
+            <option value="true" selected>Virtual Scroll</option>
+            <option value="false">Paginated</option>
+          </select>
+        </div>
+
+        <div class="ctrl-group-title">Grouping &amp; Totals</div>
+        <div class="ctrl-row">
+          <label for="ctrl-groupby">Group By</label>
+          <select id="ctrl-groupby">
+            <option value="" selected>None</option>
+            <option value="region">Region</option>
+            <option value="category">Category</option>
+            <option value="status">Status</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <label for="ctrl-subtotal">Subtotal</label>
+          <select id="ctrl-subtotal">
+            <option value="true" selected>Enabled</option>
+            <option value="false">Disabled</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <label for="ctrl-submode">Subtotal By</label>
+          <select id="ctrl-submode">
+            <option value="group" selected>Group</option>
+            <option value="page">Paginate</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <label for="ctrl-total">Grand Total</label>
+          <select id="ctrl-total">
+            <option value="true" selected>Enabled</option>
+            <option value="false">Disabled</option>
+          </select>
+        </div>
+
+        <div class="ctrl-group-title">Toolbar &amp; Interaction</div>
+        <div class="ctrl-row">
+          <label for="ctrl-search">Search Mode</label>
+          <select id="ctrl-search">
+            <option value="column-picker" selected>column-picker</option>
+            <option value="global">global</option>
+            <option value="both">both</option>
+            <option value="none">none</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <label for="ctrl-colfilter">Column Filter</label>
+          <select id="ctrl-colfilter">
+            <option value="true" selected>Enabled</option>
+            <option value="false">Disabled</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <label for="ctrl-colvis">Column Chooser</label>
+          <select id="ctrl-colvis">
+            <option value="true" selected>Enabled</option>
+            <option value="false">Disabled</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <label for="ctrl-select">Row Select</label>
+          <select id="ctrl-select">
+            <option value="single" selected>single</option>
+            <option value="multi">multi</option>
+            <option value="none">none</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <label for="ctrl-export">Export Default</label>
+          <select id="ctrl-export">
+            <option value="csv" selected>CSV (with JSON)</option>
+            <option value="json">JSON (with CSV)</option>
+            <option value="none">Disabled</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <label for="ctrl-pivot">Pivot Mode</label>
+          <select id="ctrl-pivot">
+            <option value="true" selected>Enabled</option>
+            <option value="false">Disabled</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn-rebuild" id="ctrl-rebuild">Rebuild Grid</button>
+      </div>
+    </aside>
+
+    <!-- CENTER: Live dqGrid -->
+    <main>
+      <div class="demo-grid-box">
+        <div id="dgrid-demo"></div>
+        <div class="demo-init-loader" id="demo-loader">
+          <div class="demo-init-card">
+            <img src="../assets/dqgrid-loader.gif" alt="dqGrid Loader" width="52" height="52">
+            <strong>dqGrid</strong>
+            <span id="demo-loader-msg">Initializing grid...</span>
+            <div class="demo-progress-track">
+              <div class="demo-progress-bar" id="demo-progress-bar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-status" id="demo-status">Initializing...</div>
+    </main>
+
+    <!-- RIGHT: Live Plug & Play Code -->
+    <aside class="studio-panel studio-code-panel">
+      <div class="studio-panel-head">
+        <span>Plug &amp; Play Code</span>
+        <button type="button" class="btn-copy" id="btn-copy-code">Copy</button>
+      </div>
+      <pre class="code-pre" id="live-code"></pre>
+    </aside>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../dist/dqgrid.js"></script>
+  <script src="../dist/dqgrid-compat.js"></script>
+  <script>
+    (function ($) {
+      var regions = ['Jakarta', 'Calamba', 'Marilao', 'Mexico', 'Sariaya', 'Silang', 'Imus'];
+      var categories = ['Beverages', 'Snacks', 'Dairy', 'Frozen', 'Personal Care'];
+      var statuses = ['ACTIVE', 'PENDING', 'CLOSED'];
+      var amountFmt = new Intl.NumberFormat('en-US');
+
+      var cachedCount = 0;
+      var cachedData = [];
+      var activeBuildId = 0;
+
+      function readConfig() {
+        var expVal = $('#ctrl-export').val();
+        return {
+          rowCount: parseInt($('#ctrl-rows').val(), 10) || 50000,
+          theme: $('#ctrl-theme').val(),
+          colorScheme: $('#ctrl-scheme').val(),
+          virtualScroll: $('#ctrl-vscroll').val() === 'true',
+          groupBy: $('#ctrl-groupby').val(),
+          groupSubtotal: $('#ctrl-subtotal').val() === 'true',
+          subtotalMode: $('#ctrl-submode').val(),
+          footerSummary: $('#ctrl-total').val() === 'true',
+          searchMode: $('#ctrl-search').val(),
+          columnFilter: $('#ctrl-colfilter').val() === 'true',
+          colVis: $('#ctrl-colvis').val() === 'true',
+          rowSelect: $('#ctrl-select').val(),
+          exportEnabled: expVal !== 'none',
+          exportDefault: expVal === 'none' ? 'csv' : expVal,
+          pivotEnabled: $('#ctrl-pivot').val() === 'true'
+        };
+      }
+
+      function renderLiveCode(cfg) {
+        var lines = [
+          "$('#my-grid').dqGrid({",
+          "  theme: '" + cfg.theme + "',",
+          "  colorScheme: '" + cfg.colorScheme + "',",
+          "  height: 520,",
+          "  virtualScroll: " + cfg.virtualScroll + ",",
+          "  searchMode: '" + cfg.searchMode + "',",
+          "  columnFilter: " + cfg.columnFilter + ",",
+          "  colVis: " + cfg.colVis + ",",
+          "  rowSelect: '" + cfg.rowSelect + "',",
+          "  groupBy: '" + cfg.groupBy + "',",
+          "  groupSubtotal: " + cfg.groupSubtotal + ",",
+          "  subtotalMode: '" + cfg.subtotalMode + "', // 'group' | 'page'",
+          "  footerSummary: " + cfg.footerSummary + ",",
+          "  export: { enabled: " + cfg.exportEnabled + ", defaultFormat: '" + cfg.exportDefault + "', formats: ['csv', 'json'] },",
+          "  pivot: { enabled: " + cfg.pivotEnabled + ", rows: ['region'], cols: ['category'], values: [{ field: 'amount', agg: 'sum' }] },",
+          "  columns: [",
+          "    { title: 'ID', dataIndx: 'id', width: 70, align: 'right' },",
+          "    { title: 'Document No', dataIndx: 'doc_no', width: 140 },",
+          "    { title: 'Region', dataIndx: 'region', width: 120 },",
+          "    { title: 'Category', dataIndx: 'category', width: 130 },",
+          "    { title: 'Qty', dataIndx: 'qty', width: 85, align: 'right', summary: 'sum' },",
+          "    { title: 'Amount', dataIndx: 'amount', width: 135, align: 'right', summary: 'sum' },",
+          "    { title: 'Status', dataIndx: 'status', width: 100 }",
+          "  ],",
+          "  data: rows // " + amountFmt.format(cfg.rowCount) + " rows",
+          "});"
+        ];
+        $('#live-code').text(lines.join('\n'));
+      }
+
+      function generateRowsAsync(count, buildId, onProgress, onDone) {
+        var rows = new Array(count);
+        var i = 0;
+        function step() {
+          if (buildId !== activeBuildId) return;
+          var frameStart = performance.now();
+          while (i < count) {
+            var end = Math.min(count, i + 25000);
+            for (; i < end; i++) {
+              rows[i] = {
+                id: i + 1,
+                doc_no: 'DOC-' + (100000 + i),
+                region: regions[i % 7],
+                category: categories[(i * 3) % 5],
+                qty: ((i * 7) % 120) + 1,
+                amount: (((i * 13) % 500) + 10) * 1000,
+                status: statuses[i % 3]
+              };
+            }
+            if (performance.now() - frameStart >= 12) break;
+          }
+          onProgress(i, count);
+          if (i < count) requestAnimationFrame(step);
+          else onDone(rows);
+        }
+        requestAnimationFrame(step);
+      }
+
+      function mountGrid(dataRows, cfg, t0, tGen) {
+        $('#dgrid-demo').dqGrid({
+          theme: cfg.theme,
+          colorScheme: cfg.colorScheme,
+          height: 540,
+          rowHeight: 32,
+          dataMode: 'local',
+          virtualScroll: cfg.virtualScroll,
+          pageSize: 100,
+          searchMode: cfg.searchMode,
+          columnFilter: cfg.columnFilter,
+          sortable: true,
+          colVis: cfg.colVis,
+          rowSelect: cfg.rowSelect,
+          groupable: true,
+          groupMode: false,
+          groupBy: cfg.groupBy,
+          groupSubtotal: cfg.groupSubtotal,
+          subtotalMode: cfg.subtotalMode,
+          footerSummary: cfg.footerSummary,
+          export: {
+            enabled: cfg.exportEnabled,
+            defaultFormat: cfg.exportDefault,
+            formats: ['csv', 'json'],
+            fileName: 'dqgrid-export',
+            onlyFiltered: true
+          },
+          loader: {
+            enabled: true,
+            text: 'Loading data...',
+            image: '../assets/dqgrid-loader.gif'
+          },
+          pivot: {
+            enabled: cfg.pivotEnabled,
+            active: false,
+            rows: ['region'],
+            cols: ['category'],
+            values: [{ field: 'amount', agg: 'sum' }]
+          },
+          columns: [
+            { title: 'ID', dataIndx: 'id', width: 70, align: 'right' },
+            { title: 'Document No', dataIndx: 'doc_no', width: 145 },
+            { title: 'Region', dataIndx: 'region', width: 120 },
+            { title: 'Category', dataIndx: 'category', width: 130 },
+            { title: 'Qty', dataIndx: 'qty', width: 85, align: 'right', summary: 'sum' },
+            {
+              title: 'Amount',
+              dataIndx: 'amount',
+              width: 140,
+              align: 'right',
+              summary: 'sum',
+              render: function (ui) {
+                return amountFmt.format(ui.cellData || 0);
+              }
+            },
+            { title: 'Status', dataIndx: 'status', width: 105 }
+          ],
+          data: dataRows
+        });
+
+        var tDone = performance.now();
+        $('#demo-status').text(
+          'dqGrid v' + dqGrid.VERSION +
+          ' | jQuery ' + $.fn.jquery +
+          ' | Rows: ' + amountFmt.format(cfg.rowCount) +
+          ' | Data gen: ' + amountFmt.format(Math.round(tGen - t0)) + 'ms' +
+          ' | Grid init: ' + amountFmt.format(Math.round(tDone - tGen)) + 'ms'
+        );
+
+        // Run self-cleaning compatibility check once grid is mounted
+        if (window.dqGridCompat) {
+          dqGridCompat.verify({
+            onResult: function (rep) {
+              var $b = $('#compat-badge');
+              if (rep.ok && rep.warnings.length === 0) {
+                $b.removeClass('warn').text('Compat OK (dqgrid-compat.js auto-removed)');
+              } else {
+                $b.addClass('warn').text('Compat Warning: ' + rep.errors.concat(rep.warnings).join('; '));
+              }
+            }
+          });
+        }
+
+        var waitMs = Math.max(0, 550 - (tDone - t0));
+        setTimeout(function () {
+          $('#demo-loader').removeClass('open');
+          $('#ctrl-rebuild').prop('disabled', false);
+        }, waitMs);
+      }
+
+      function initGrid() {
+        var cfg = readConfig();
+        renderLiveCode(cfg);
+        var buildId = ++activeBuildId;
+
+        $('#demo-progress-bar').css('width', '0%');
+        $('#demo-loader-msg').text('Preparing ' + amountFmt.format(cfg.rowCount) + ' rows...');
+        $('#demo-loader').addClass('open');
+        $('#ctrl-rebuild').prop('disabled', true);
+
+        setTimeout(function () {
+          if (buildId !== activeBuildId) return;
+          var t0 = performance.now();
+
+          if (cachedCount === cfg.rowCount && cachedData.length === cfg.rowCount) {
+            $('#demo-progress-bar').css('width', '100%');
+            mountGrid(cachedData, cfg, t0, performance.now());
+            return;
+          }
+
+          cachedData = [];
+          cachedCount = 0;
+
+          generateRowsAsync(
+            cfg.rowCount,
+            buildId,
+            function (done, total) {
+              var pct = Math.round((done / total) * 100);
+              $('#demo-progress-bar').css('width', pct + '%');
+              $('#demo-loader-msg').text('Generating ' + amountFmt.format(done) + ' / ' + amountFmt.format(total) + ' rows (' + pct + '%)');
+            },
+            function (rows) {
+              if (buildId !== activeBuildId) return;
+              cachedData = rows;
+              cachedCount = cfg.rowCount;
+              var tGen = performance.now();
+              $('#demo-loader-msg').text('Rendering grid...');
+              requestAnimationFrame(function () {
+                if (buildId !== activeBuildId) return;
+                mountGrid(cachedData, cfg, t0, tGen);
+              });
+            }
+          );
+        }, 180);
+      }
+
+      $('.studio-panel select').on('change', function () {
+        // Auto switch to Paginated when Subtotal By = Paginate
+        if (this.id === 'ctrl-submode' && $(this).val() === 'page') {
+          $('#ctrl-vscroll').val('false');
+        }
+        renderLiveCode(readConfig());
+      });
+
+      $('#btn-copy-code').on('click', function () {
+        var txt = $('#live-code').text();
+        if (navigator.clipboard) navigator.clipboard.writeText(txt);
+        var $btn = $(this).text('Copied!');
+        setTimeout(function () { $btn.text('Copy'); }, 1200);
+      });
+
+      $('#ctrl-rebuild').on('click', initGrid);
+      $(initGrid);
+    })(jQuery);
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Changelog
+
+## v2026.08.01
+
+- **Architecture**: Split into 3 core files (`dqgrid.js` entry loader + `dqgrid-core.js` minified engine + `dqgrid.css` / `dqgrid.min.css`), plus readable source in `src/dqgrid-core.js` and `scripts/minify.js`.
+- **Performance**: Virtual scroll scaled up to **1M–2M+ rows** without DOM height clamping or deep-clone overhead.
+- **Filtering & Header Menu**: Modern AG-Grid-style `headerMenu` (`⋮`: Sort, Pin, Autosize, Group, Move Left/Right, Reset) and type-aware `popover` filters (Text, Number, Date) including **`Between`** and **`In (a, b, c)`**.
+- **Grouping & Pivot**: Multi-level `groupBy` with drag-to-group panel, `subtotalMode` (`group` / `page`), `distinct` (Count Distinct), and Excel-style Pivot side panel with nested subtotals.
+- **Export & Copy**: Built-in chunked **CSV**, **JSON**, and zero-dependency styled **`.xlsx`** (with `fileName` & `sheetName`), plus `handlers.parquet` hook and DBeaver-style `⋯` copy menu.
+- **Themes & Formatting**: Added `fluent` theme, 10 `colorScheme` presets (with Win7 Chrome 109 & IE11 fallbacks), custom `accentColor`, and built-in `format` / `dateFormat` formatters.
+- **Bridges**: Added PHP (Native, Laravel, CodeIgniter), Python (Dash, Flask/Django/FastAPI/Streamlit, Kivy, pywebview Desktop), and Flutter bridges.
+- **Tests**: Added zero-dependency Node smoke test suite (`tests/smoke.test.js`).

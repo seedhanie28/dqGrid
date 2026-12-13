@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>dqGrid v2026.08.01 — Examples &amp; Feature Reference</title>
+  <link rel="stylesheet" href="../dist/dqgrid.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #ffffff;
+      color: #1f2937;
+    }
+
+    /* Top Header Bar */
+    .topbar {
+      background: #ffffff;
+      color: #1f2937;
+      padding: 0 22px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid #e5e7eb;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .brand img {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+    .brand-ver {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+    }
+    .topnav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .topnav a {
+      color: #4b5563;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 6px;
+      transition: background 0.12s, color 0.12s;
+    }
+    .topnav a:hover {
+      background: #f1f5f9;
+      color: #0f6cbd;
+    }
+    .topnav a.active {
+      background: #0f6cbd;
+      color: #ffffff;
+    }
+    .compat-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: #dcfce7;
+      color: #166534;
+    }
+    .compat-pill.warn {
+      background: #fef9c3;
+      color: #854d0e;
+    }
+
+    /* Full-Page Docs Layout */
+    .docs-shell {
+      width: 100%;
+      max-width: none;
+      min-height: calc(100vh - 58px);
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 22px;
+      padding: 18px 22px 32px;
+      background: #f8fafc;
+    }
+    .docs-shell > main {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 20px 24px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+      min-width: 0;
+    }
+    @media (max-width: 860px) {
+      .docs-shell { grid-template-columns: 1fr; padding: 12px; }
+    }
+
+    /* Left Sidebar: CORE & EXTENSIONS */
+    .sidebar {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 14px 12px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+      align-self: start;
+    }
+    .nav-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #6b7280;
+      margin: 18px 0 8px;
+      padding-left: 10px;
+    }
+    .nav-section-title:first-child {
+      margin-top: 4px;
+    }
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      font-size: 13px;
+      color: #374151;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+    .nav-item:hover {
+      background: #f3f6fc;
+      color: #0f6cbd;
+    }
+    .nav-item.active {
+      background: #eff6ff;
+      color: #0f6cbd;
+      font-weight: 700;
+    }
+    .nav-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    /* Center Content */
+    .content-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .content-head h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      color: #111827;
+    }
+    .content-desc {
+      margin: 0 0 16px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #4b5563;
+    }
+    .studio-cta {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: #0f6cbd;
+      color: #fff;
+    }
+    .studio-cta:hover { background: #115ea3; }
+
+    .grid-stage {
+      margin-bottom: 18px;
+    }
+
+    /* Code Preview */
+    .code-box {
+      border: 1px solid #e1e5ea;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .code-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e1e5ea;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .btn-copy {
+      height: 24px;
+      padding: 0 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      background: #fff;
+      cursor: pointer;
+    }
+    .btn-copy:hover { background: #f3f4f6; }
+    .code-pre {
+      margin: 0;
+      padding: 14px 16px;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+
+    /* Web README / Doc View */
+    .doc-view {
+      display: none;
+      line-height: 1.65;
+      color: #374151;
+      font-size: 13.5px;
+    }
+    .doc-view h2 {
+      margin: 22px 0 8px;
+      font-size: 18px;
+      color: #111827;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 5px;
+    }
+    .doc-view h2:first-child { margin-top: 4px; }
+    .doc-view code {
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .doc-view pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px 14px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .doc-view pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px;
+      font-size: 12.5px;
+    }
+    .doc-table th, .doc-table td {
+      border: 1px solid #e5e7eb;
+      padding: 7px 10px;
+      text-align: left;
+    }
+    .doc-table th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #1f2937;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand" href="index.html">
+        <img src="../assets/dqgrid-logo.jpg" alt="dqGrid">
+        <span class="brand-ver">v2026.08.01</span>
+      </a>
+      <nav class="topnav">
+        <a href="index.html" class="active">Examples</a>
+        <a href="studio.html">dqGrid Studio</a>
+      </nav>
+    </div>
+    <div class="compat-pill" id="compat-badge">Checking compat...</div>
+  </header>
+
+  <div class="docs-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="nav-section-title">Doc</div>
+      <ul class="nav-list">
+        <li class="nav-item" data-ex="readme">README &amp; API Reference <span class="nav-tag">Docs</span></li>
+      </ul>
+
+      <div class="nav-section-title">Core</div>
+      <ul class="nav-list">
+        <li class="nav-item active" data-ex="basic">Basic Initialisation</li>
+        <li class="nav-item" data-ex="colmenu">Column Menu &amp; Filter</li>
+        <li class="nav-item" data-ex="advanced">Advanced Initialisation</li>
+        <li class="nav-item" data-ex="sources">Data Sources <span class="nav-tag">DOM / JS</span></li>
+        <li class="nav-item" data-ex="styling">Styling</li>
+        <li class="nav-item" data-ex="api">API &amp; Loader</li>
+      </ul>
+
+      <div class="nav-section-title">Extensions</div>
+      <ul class="nav-list">
+        <li class="nav-item" data-ex="export">Buttons (CSV &amp; JSON)</li>
+        <li class="nav-item" data-ex="colcontrol">ColumnControl</li>
+        <li class="nav-item" data-ex="rowgroup">RowGroup &amp; Subtotals</li>
+        <li class="nav-item" data-ex="pivot">PivotTable</li>
+        <li class="nav-item" data-ex="select">Select</li>
+        <li class="nav-item" data-ex="compat">Compat Preflight</li>
+      </ul>
+
+      <div class="nav-section-title">Others</div>
+      <ul class="nav-list">
+        <li class="nav-item" data-ex="colorscheme">Color Scheme <span class="nav-tag">10</span></li>
+        <li class="nav-item" data-ex="format">Format (Date &amp; Numeric)</li>
+        <li class="nav-item" data-ex="resizepin">Column Resize &amp; Pin</li>
+        <li class="nav-item" data-ex="copycell">Copy &amp; Select All</li>
+        <li class="nav-item" data-ex="autopopulate">Auto Populate (JSON) <span class="nav-tag">Zero Config</span></li>
+        <li class="nav-item" data-ex="excelparquet">Excel &amp; Parquet <span class="nav-tag">Demo</span></li>
+        <li class="nav-item" data-ex="bridges">Embedded Grid <span class="nav-tag">Multi-Platform</span></li>
+      </ul>
+    </aside>
+
+    <!-- Main Example Stage -->
+    <main>
+      <div class="content-head">
+        <h1 id="ex-title">Basic Initialisation</h1>
+        <a class="studio-cta" href="studio.html">Open dqGrid Studio &rarr;</a>
+      </div>
+      <p class="content-desc" id="ex-desc"></p>
+
+      <div id="ex-extra-bar" style="display:none;margin-bottom:12px;padding:10px 12px;background:#f8fafc;border:1px solid #e1e5ea;border-radius:8px;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;"></div>
+
+      <div id="doc-view" class="doc-view"></div>
+
+      <div class="grid-stage" id="grid-stage">
+        <div id="example-grid"></div>
+      </div>
+
+      <div class="code-box" id="code-box">
+        <div class="code-box-head">
+          <span>Plug &amp; Play Code</span>
+          <button type="button" class="btn-copy" id="btn-copy">Copy Code</button>
+        </div>
+        <pre class="code-pre" id="ex-code"></pre>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../dist/dqgrid.js"></script>
+  <script src="../dist/dqgrid-compat.js"></script>
+  <script>
+    (function ($) {
+      var fmt = new Intl.NumberFormat('en-US');
+      var regions = ['Jakarta', 'Calamba', 'Marilao', 'Mexico', 'Sariaya', 'Silang', 'Imus'];
+      var categories = ['Beverages', 'Snacks', 'Dairy', 'Frozen', 'Personal Care'];
+      var statuses = ['ACTIVE', 'PENDING', 'CLOSED'];
+
+      function makeSample(n) {
+        var out = new Array(n);
+        for (var i = 0; i < n; i++) {
+          out[i] = {
+            id: i + 1,
+            doc_no: 'DOC-' + (100000 + i),
+            region: regions[i % 7],
+            category: categories[(i * 3) % 5],
+            qty: ((i * 7) % 120) + 1,
+            amount: (((i * 13) % 500) + 10) * 1000,
+            margin: (((i * 11) % 35) + 5) + ((i % 9) * 0.1),
+            tx_date: '2026-' + String(((i % 12) + 1)).padStart(2, '0') + '-' + String(((i % 28) + 1)).padStart(2, '0'),
+            status: statuses[i % 3]
+          };
+        }
+        return out;
+      }
+
+      var data5k = makeSample(5000);
+      var baseCols = [
+        { title: 'ID', dataIndx: 'id', width: 70, align: 'right' },
+        { title: 'Document No', dataIndx: 'doc_no', width: 150 },
+        { title: 'Region', dataIndx: 'region', width: 130 },
+        { title: 'Category', dataIndx: 'category', width: 140 },
+        { title: 'Date', dataIndx: 'tx_date', width: 120, dateFormat: 'YYYY-MM-DD' },
+        { title: 'Qty', dataIndx: 'qty', width: 90, align: 'right', summary: 'sum' },
+        {
+          title: 'Amount',
+          dataIndx: 'amount',
+          width: 150,
+          align: 'right',
+          summary: 'sum',
+          render: function (ui) { return fmt.format(ui.cellData || 0); }
+        },
+        { title: 'Status', dataIndx: 'status', width: 110 }
+      ];
+
+      var EXAMPLES = {
+        basic: {
+          title: 'Basic Initialisation (Modern Default & Offline Ready)',
+          desc: 'Clean modern default: no top-left search clutter. Hover any column header to open the Filter Popover (Text, Number, Date with Between & In) or Column Menu (⋮). Works 100% offline with local assets.',
+          opts: {
+            theme: 'fluent',
+            height: 400,
+            virtualScroll: true,
+            searchMode: 'none',
+            columnFilter: 'popover',
+            headerMenu: true,
+            sortable: true,
+            columns: baseCols,
+            data: data5k
+          },
+          code: "// 1. Offline Folder Structure (100% no internet / CDN needed):\n// your-project/\n// ├── index.html\n// └── vendor/dqgrid/\n//     ├── jquery.min.js       (jQuery 1.8.x - 4.x)\n//     ├── dqgrid.css\n//     ├── dqgrid.js           (attach this; auto-loads dqgrid-core.js)\n//     └── dqgrid-core.js      (must stay in the same folder)\n\n// 2. HTML Include:\n// <link rel=\"stylesheet\" href=\"vendor/dqgrid/dqgrid.css\">\n// <div id=\"my-grid\"></div>\n// <script src=\"vendor/dqgrid/jquery.min.js\"><\/script>\n// <script src=\"vendor/dqgrid/dqgrid.js\"><\/script>\n\n// 3. Initialize:\n$('#my-grid').dqGrid({\n  theme: 'fluent',\n  height: 400,\n  columns: columns,\n  data: rows\n});"
+        },
+        colmenu: {
+          title: 'Column Menu (⋮) & Date/Number/Text Filter Popover',
+          desc: 'Click the filter icon on any column (try Date, Amount, or Region) for type-aware filtering, or click ⋮ for Sort, Pin Left, Autosize, Group by, Move Left/Right, and Reset Columns.',
+          opts: {
+            theme: 'fluent',
+            height: 410,
+            groupable: true,
+            rowSelect: 'multi',
+            searchMode: 'none',
+            columnFilter: 'popover',
+            headerMenu: true,
+            columns: baseCols,
+            data: data5k
+          },
+          code: "$('#my-grid').dqGrid({\n  theme: 'fluent',\n  groupable: true,\n  rowSelect: 'multi',\n  columnFilter: 'popover', // Date, Number & Text aware\n  headerMenu: true,        // Sort, Pin, Autosize, Group, Move Left/Right, Reset\n  columns: columns,\n  data: rows\n});"
+        },
+        advanced: {
+          title: 'Advanced Initialisation',
+          desc: 'Grouped multi-row headers (colModel), custom cell rendering, sticky Grand Total footer summary, and localStorage stateSave.',
+          opts: {
+            theme: 'fluent',
+            height: 400,
+            footerSummary: true,
+            stateSave: false,
+            columns: [
+              { title: 'ID', dataIndx: 'id', width: 70, align: 'right' },
+              {
+                title: 'Document Info',
+                colModel: [
+                  { title: 'Document No', dataIndx: 'doc_no', width: 150 },
+                  { title: 'Region', dataIndx: 'region', width: 130 },
+                  { title: 'Category', dataIndx: 'category', width: 140 }
+                ]
+              },
+              {
+                title: 'Metrics',
+                colModel: [
+                  { title: 'Qty', dataIndx: 'qty', width: 90, align: 'right', summary: 'sum' },
+                  { title: 'Amount', dataIndx: 'amount', width: 150, align: 'right', summary: 'sum', render: function (ui) { return fmt.format(ui.cellData || 0); } }
+                ]
+              },
+              { title: 'Status', dataIndx: 'status', width: 110 }
+            ],
+            data: data5k
+          },
+          code: "$('#my-grid').dqGrid({\n  theme: 'fluent',\n  height: 400,\n  footerSummary: true,\n  columns: [\n    { title: 'ID', dataIndx: 'id', width: 70 },\n    { title: 'Document Info', colModel: [ ... ] },\n    { title: 'Metrics', colModel: [\n      { title: 'Qty', dataIndx: 'qty', summary: 'sum' },\n      { title: 'Amount', dataIndx: 'amount', summary: 'sum' }\n    ]}\n  ],\n  data: rows\n});"
+        },
+        sources: {
+          title: 'Data Sources (DOM Table / JS Array / Remote Ajax)',
+          desc: 'Supports zero-config HTML <table> parsing, local JavaScript arrays, or remote server-side Ajax. Try different data sizes in dqGrid Studio; results depend on your environment.',
+          opts: {
+            theme: 'fluent',
+            height: 360,
+            virtualScroll: false,
+            pageSize: 25,
+            columns: baseCols,
+            data: data5k
+          },
+          code: "// 1. Zero-config HTML <table>\n$('#html-table').dqGrid();\n\n// 2. Local JS Array\n$('#my-grid').dqGrid({ dataMode: 'local', columns: cols, data: rows });\n\n// 3. Remote Ajax\n$('#my-grid').dqGrid({\n  dataMode: 'remote',\n  remote: { url: '/api/data', method: 'POST' }\n});"
+        },
+        styling: {
+          title: 'Styling (FluentBlueLight)',
+          desc: 'Switch themes with a single option: "fluent", "bootstrap", "tailwind", or "jquery-ui" — zero extra CSS framework required.',
+          opts: {
+            theme: 'fluent',
+            height: 380,
+            columns: baseCols,
+            data: data5k.slice(0, 200)
+          },
+          code: "$('#my-grid').dqGrid({\n  theme: 'fluent', // 'fluent' | 'bootstrap' | 'tailwind' | 'jquery-ui'\n  height: 380,\n  columns: columns,\n  data: rows\n});"
+        },
+        api: {
+          title: 'API & Custom Loader',
+          desc: 'Control the grid programmatically via jQuery methods: setData(), refreshDataAndView(), getQueryState(), getSelectedRows(), showLoader(), hideLoader().',
+          opts: {
+            theme: 'fluent',
+            height: 380,
+            loader: { enabled: true, image: '../assets/dqgrid-loader.gif' },
+            columns: baseCols,
+            data: data5k.slice(0, 300)
+          },
+          code: "$('#my-grid').dqGrid('showLoader', 'Syncing...');\n$('#my-grid').dqGrid('setData', newRows);\n$('#my-grid').dqGrid('hideLoader');\nvar state = $('#my-grid').dqGrid('getQueryState');"
+        },
+        export: {
+          title: 'Buttons — Split Download (CSV & JSON)',
+          desc: 'Click the main download button for the default format, or click the dropdown arrow to choose between CSV and JSON (chunked & filter-aware).',
+          opts: {
+            theme: 'fluent',
+            height: 380,
+            export: { enabled: true, defaultFormat: 'csv', formats: ['csv', 'json'], fileName: 'dqgrid-export', onlyFiltered: true },
+            columns: baseCols,
+            data: data5k.slice(0, 500)
+          },
+          code: "$('#my-grid').dqGrid({\n  export: {\n    enabled: true,\n    defaultFormat: 'csv', // 'csv' | 'json'\n    formats: ['csv', 'json'],\n    fileName: 'dqgrid-export',\n    onlyFiltered: true\n  },\n  columns: columns,\n  data: rows\n});"
+        },
+        colcontrol: {
+          title: 'ColumnControl (ColVis & Multi-Mode Filter)',
+          desc: 'Toggle column visibility dynamically via the Columns dropdown, combined with Global, Column-Picker, and Per-Column header filters.',
+          opts: {
+            theme: 'fluent',
+            height: 380,
+            colVis: true,
+            searchMode: 'both',
+            columnFilter: true,
+            columns: baseCols,
+            data: data5k
+          },
+          code: "$('#my-grid').dqGrid({\n  colVis: true,\n  searchMode: 'both', // 'column-picker' | 'global' | 'both' | 'none'\n  columnFilter: true,\n  columns: columns,\n  data: rows\n});"
+        },
+        rowgroup: {
+          title: 'RowGroup, Subtotals & Count Distinct',
+          desc: 'Group Mode is OFF by default. Click the Group button in the toolbar to drag columns, toggle ⊞, or configure per-column summaries (Sum, Avg, Min, Max, Count, Count Distinct).',
+          opts: {
+            theme: 'fluent',
+            height: 430,
+            groupable: true,
+            groupMode: false,
+            groupBy: ['region'],
+            groupSubtotal: true,
+            footerSummary: true,
+            columns: [
+              { title: 'ID', dataIndx: 'id', width: 70, align: 'right' },
+              { title: 'Document No', dataIndx: 'doc_no', width: 150, summary: 'count' },
+              { title: 'Region', dataIndx: 'region', width: 130, summary: 'distinct' },
+              { title: 'Category', dataIndx: 'category', width: 140, summary: 'distinct' },
+              { title: 'Qty', dataIndx: 'qty', width: 90, align: 'right', summary: 'sum' },
+              {
+                title: 'Amount',
+                dataIndx: 'amount',
+                width: 150,
+                align: 'right',
+                summary: 'sum',
+                render: function (ui) { return fmt.format(ui.cellData || 0); }
+              },
+              { title: 'Status', dataIndx: 'status', width: 110, summary: 'distinct' }
+            ],
+            data: data5k.slice(0, 200)
+          },
+          code: "$('#my-grid').dqGrid({\n  groupable: true,\n  groupMode: false,\n  groupBy: ['region'],\n  groupSubtotal: true,\n  footerSummary: true,\n  columns: [\n    { title: 'Document No', dataIndx: 'doc_no', summary: 'count' },\n    { title: 'Region', dataIndx: 'region', summary: 'distinct' },\n    { title: 'Category', dataIndx: 'category', summary: 'distinct' },\n    { title: 'Qty', dataIndx: 'qty', summary: 'sum' },\n    { title: 'Amount', dataIndx: 'amount', summary: 'sum' }\n  ],\n  data: rows\n});"
+        },
+        pivot: {
+          title: 'PivotTable (Excel-Style Side Panel)',
+          desc: 'Click the Pivot button in the toolbar or set active: true to drag-and-drop fields into Rows, Columns, and Values with live aggregation.',
+          opts: {
+            theme: 'fluent',
+            height: 430,
+            loader: { enabled: true, image: '../assets/dqgrid-loader.gif' },
+            pivot: { enabled: true, active: true, rows: ['region'], cols: ['category'], values: [{ field: 'amount', agg: 'sum' }] },
+            columns: baseCols,
+            data: data5k
+          },
+          code: "$('#my-grid').dqGrid({\n  pivot: {\n    enabled: true,\n    active: true,\n    rows: ['region'],\n    cols: ['category'],\n    values: [{ field: 'amount', agg: 'sum' }]\n  },\n  columns: columns,\n  data: rows\n});"
+        },
+        select: {
+          title: 'Row Selection (Single / Multi)',
+          desc: 'Highlight selected rows on click ("single" or "multi") and retrieve selected objects via getSelectedRows().',
+          opts: {
+            theme: 'fluent',
+            height: 380,
+            rowSelect: 'multi',
+            columns: baseCols,
+            data: data5k.slice(0, 100)
+          },
+          code: "$('#my-grid').dqGrid({\n  rowSelect: 'multi', // 'single' | 'multi' | 'none'\n  onRowClick: function (ui) { console.log(ui.rowData); },\n  columns: columns,\n  data: rows\n});"
+        },
+        compat: {
+          title: 'Compat Preflight (dqgrid-compat.js)',
+          desc: 'Optional preflight script that checks the detected jQuery version, CSS, and browser APIs, then reports compatibility warnings.',
+          opts: {
+            theme: 'fluent',
+            height: 360,
+            columns: baseCols,
+            data: data5k.slice(0, 100)
+          },
+          code: "<script src=\"dqgrid.js\"><\/script>\n<script src=\"dqgrid-compat.js\"><\/script>\n<script>\n  dqGridCompat.verify({\n    onResult: function (rep) { console.log(rep); }\n  });\n<\/script>"
+        },
+        colorscheme: {
+          title: 'Color Scheme (10 Presets + Custom Hex)',
+          desc: 'Pick from 10 eye-friendly color schemes or pass any custom hex via accentColor. dqGrid automatically generates soft header, hover, selection, and total tint gradations.',
+          extra: 'colorscheme',
+          opts: {
+            theme: 'fluent',
+            colorScheme: 'teal',
+            height: 380,
+            footerSummary: true,
+            rowSelect: 'single',
+            columns: baseCols,
+            data: data5k.slice(0, 100)
+          },
+          code: "// Option A: Use one of 10 built-in schemes\n$('#my-grid').dqGrid({\n  theme: 'fluent',\n  colorScheme: 'teal', // 'fluent-blue' | 'slate' | 'teal' | 'emerald' | 'indigo' | 'cyan' | 'violet' | 'amber' | 'rose' | 'graphite'\n  columns: columns,\n  data: rows\n});\n\n// Option B: Any custom hex color\n$('#my-grid').dqGrid({ accentColor: '#0d9488', ... });\n// Or change live:\n$('#my-grid').dqGrid('setColorScheme', 'violet');"
+        },
+        format: {
+          title: 'Format — Date (ISO & Custom) & Numeric',
+          desc: 'Built-in zero-dependency formatting for Dates (ISO YYYY-MM-DD default, DD/MM/YYYY, DD MMM YYYY) and Numbers (currency, percent, decimals) while keeping raw values clean on CSV/JSON export.',
+          opts: {
+            theme: 'fluent',
+            height: 390,
+            footerSummary: true,
+            export: { enabled: true, defaultFormat: 'csv', formats: ['csv', 'json'] },
+            columns: [
+              { title: 'ID', dataIndx: 'id', width: 70, align: 'right' },
+              { title: 'Document No', dataIndx: 'doc_no', width: 145 },
+              { title: 'ISO Date', dataIndx: 'tx_date', width: 120, dateFormat: 'YYYY-MM-DD' },
+              { title: 'DD/MM/YYYY', dataIndx: 'tx_date', width: 120, dateFormat: 'DD/MM/YYYY' },
+              { title: 'DD MMM YYYY', dataIndx: 'tx_date', width: 130, dateFormat: 'DD MMM YYYY' },
+              { title: 'Amount (IDR)', dataIndx: 'amount', width: 150, align: 'right', summary: 'sum', format: { type: 'currency', locale: 'id-ID', prefix: 'Rp ', decimals: 0 } },
+              { title: 'Margin %', dataIndx: 'margin', width: 105, align: 'right', summary: 'avg', format: { type: 'percent', decimals: 1 } }
+            ],
+            data: data5k.slice(0, 200)
+          },
+          code: "columns: [\n  { title: 'ISO Date', dataIndx: 'tx_date', dateFormat: 'YYYY-MM-DD' },\n  { title: 'EU/ID Date', dataIndx: 'tx_date', dateFormat: 'DD/MM/YYYY' },\n  { title: 'Pretty Date', dataIndx: 'tx_date', dateFormat: 'DD MMM YYYY' },\n  { title: 'Amount', dataIndx: 'amount', format: { type: 'currency', locale: 'id-ID', prefix: 'Rp ', decimals: 0 } },\n  { title: 'Margin', dataIndx: 'margin', format: { type: 'percent', decimals: 1 } }\n]"
+        },
+        resizepin: {
+          title: 'Column Resize & Frozen (Pinned) Columns',
+          desc: 'Drag any column header right edge to resize live. Columns with pinned: "left" (ID & Document No) stay frozen while scrolling horizontally.',
+          opts: {
+            theme: 'fluent',
+            height: 380,
+            resizable: true,
+            columns: [
+              { title: 'ID', dataIndx: 'id', width: 70, align: 'right', pinned: 'left' },
+              { title: 'Document No', dataIndx: 'doc_no', width: 150, pinned: 'left' },
+              { title: 'Region', dataIndx: 'region', width: 180 },
+              { title: 'Category', dataIndx: 'category', width: 200 },
+              { title: 'ISO Date', dataIndx: 'tx_date', width: 160, dateFormat: 'YYYY-MM-DD' },
+              { title: 'Qty', dataIndx: 'qty', width: 140, align: 'right' },
+              { title: 'Amount', dataIndx: 'amount', width: 180, align: 'right', format: { type: 'number', decimals: 0 } },
+              { title: 'Status', dataIndx: 'status', width: 160 }
+            ],
+            data: data5k.slice(0, 150)
+          },
+          code: "$('#my-grid').dqGrid({\n  resizable: true,\n  columns: [\n    { title: 'ID', dataIndx: 'id', width: 70, pinned: 'left' },\n    { title: 'Document No', dataIndx: 'doc_no', width: 150, pinned: 'left' },\n    ...\n  ],\n  data: rows\n});"
+        },
+        copycell: {
+          title: 'Copy to Clipboard & Select All',
+          desc: 'Use the header checkbox to Select All rows, click any cell and press Ctrl+C, or click the ⋯ menu at top-right to Copy with Headers, Copy Data Only, or Copy Column Names.',
+          opts: {
+            theme: 'fluent',
+            height: 390,
+            rowSelect: 'multi',
+            copyable: true,
+            copyMenu: true,
+            columns: baseCols,
+            data: data5k.slice(0, 100)
+          },
+          code: "$('#my-grid').dqGrid({\n  rowSelect: 'multi', // adds ☑ Select All checkbox column\n  copyable: true,\n  copyMenu: true,     // adds ⋯ menu (Copy with Headers / Data / Column Names)\n  columns: columns,\n  data: rows\n});"
+        },
+        autopopulate: {
+          title: 'Auto Populate Columns from JSON',
+          desc: 'Pass only a standard JSON array without defining columns — dqGrid automatically builds headers, detects numeric alignment/formatting, and detects ISO dates.',
+          opts: {
+            theme: 'fluent',
+            height: 360,
+            autoColumns: true,
+            footerSummary: true,
+            data: [
+              { id: 1, name: 'Dani', department: 'Engineering', score: 100, joined_date: '2026-08-01' },
+              { id: 2, name: 'Airi Satou', department: 'Finance', score: 94, joined_date: '2026-08-05' },
+              { id: 3, name: 'Bradley Greer', department: 'Operations', score: 88, joined_date: '2026-08-12' },
+              { id: 4, name: 'Brielle Williamson', department: 'Analytics', score: 97, joined_date: '2026-09-01' },
+              { id: 5, name: 'Cedric Kelly', department: 'Engineering', score: 91, joined_date: '2026-09-14' }
+            ]
+          },
+          code: "// Zero column definition! Just pass standard JSON:\n$('#my-grid').dqGrid({\n  theme: 'fluent',\n  autoColumns: true,\n  data: [\n    { id: 1, name: 'Dani', department: 'Engineering', score: 100, joined_date: '2026-08-01' },\n    { id: 2, name: 'Airi Satou', department: 'Finance', score: 94, joined_date: '2026-08-05' }\n  ]\n});"
+        },
+        excelparquet: {
+          title: 'Excel (.xlsx), CSV, JSON & Parquet Integration',
+          desc: 'Excel (.xlsx), CSV, and JSON export run in the browser using dqGrid. Parquet generation and large server-side exports can be connected through an export handler such as a Python, PHP, or Node.js backend. This page demonstrates the integration flow; connect a backend to generate actual Parquet files.',
+          extra: 'excelparquet',
+          opts: {
+            theme: 'fluent',
+            height: 380,
+            loader: { enabled: true, image: '../assets/dqgrid-loader.gif' },
+            export: {
+              enabled: true,
+              defaultFormat: 'excel',
+              formats: ['excel', 'parquet', 'csv', 'json'],
+              fileName: 'dqgrid-report',
+              sheetName: 'Sales Report',
+              handlers: {
+                parquet: function (ctx) {
+                  runServerExportSim(ctx.grid, 'parquet');
+                }
+              }
+            },
+            columns: baseCols,
+            data: data5k.slice(0, 500)
+          },
+          code: ''
+        },
+        bridges: {
+          title: 'Embedded Grid — PHP, Python (Web/Desktop/Kivy) & Flutter',
+          desc: 'Embed dqGrid directly inside PHP (Laravel, CodeIgniter, Native), Python (Plotly Dash, Flask, Django, Streamlit, Kivy, Desktop WebView), and Flutter (Desktop & Mobile).',
+          extra: 'bridges',
+          opts: {
+            theme: 'fluent',
+            height: 350,
+            autoColumns: true,
+            export: { enabled: true, defaultFormat: 'excel', formats: ['excel', 'csv', 'json'] },
+            data: [
+              { id: 1, framework: 'Laravel / Blade', usage: '$dq->view($data, $config)', status: 'Ready' },
+              { id: 2, framework: 'CodeIgniter 3 / 4', usage: 'echo $this->dqgrid->view($data, $config)', status: 'Ready' },
+              { id: 3, framework: 'Python Plotly Dash', usage: 'dqGridDash("grid", rows, config)', status: 'Ready' },
+              { id: 4, framework: 'Flask / Django / FastAPI', usage: 'dqGridWeb().view(rows, config)', status: 'Ready' },
+              { id: 5, framework: 'Python Streamlit', usage: 'dqgrid_streamlit(rows, config)', status: 'Ready' },
+              { id: 6, framework: 'Python Kivy', usage: 'dqGridKivy(data=rows)', status: 'Ready' },
+              { id: 7, framework: 'Python Desktop (pywebview)', usage: 'open_dqgrid_window(rows, config)', status: 'Ready' },
+              { id: 8, framework: 'Flutter (Desktop & Mobile)', usage: 'DqGridFlutter(data: rows, config: {...})', status: 'Ready' }
+            ]
+          },
+          code: ''
+        }
+      };
+
+      var BRIDGE_SNIPPETS = {
+        laravel: "<?php\n// 1. Require or autoload bridges/php/dqGrid.php\nrequire_once app_path('Libraries/dqGrid.php');\n\n$dq = new \\dqGrid\\dqGrid([\n    'assetPath'   => asset('vendor/dqgrid'),\n    'theme'       => 'fluent',\n    'colorScheme' => 'fluent-blue',\n]);\n\n$config = [\n    'height'        => 440,\n    'groupable'     => true,\n    'footerSummary' => true,\n    'export'        => ['enabled' => true, 'defaultFormat' => 'excel', 'formats' => ['excel', 'csv', 'json']],\n];\n\n// In Controller -> pass to Blade:\n// return view('report', ['gridHtml' => $dq->view($rows, $config)]);\n// In Blade: {!! $gridHtml !!}",
+        ci: "<?php\n// CodeIgniter 3 / 4 (put bridges/php/dqGrid.php in app/Libraries/dqGrid.php)\n$dq = new \\dqGrid\\dqGrid([\n    'assetPath' => base_url('assets/dqgrid'),\n    'theme'     => 'fluent',\n]);\n\n$config = [\n    'height'    => 440,\n    'groupable' => true,\n    'export'    => ['enabled' => true, 'defaultFormat' => 'excel'],\n];\n\n// In Controller or View:\necho $dq->view($data, $config);",
+        dash: "# Python Plotly Dash (bridges/dash/dqgrid_dash.py)\nimport dash\nfrom dash import html\nimport pandas as pd\nfrom dqgrid_dash import dqGridDash, register_dqgrid_clientside\n\n# Copy dist/dqgrid.css, dist/dqgrid.js & dist/dqgrid-core.js into Dash's assets/ folder\napp = dash.Dash(__name__, external_scripts=['https://code.jquery.com/jquery-3.7.1.min.js'])\n\ndf = pd.DataFrame([\n    {'id': 1, 'region': 'Jakarta', 'amount': 150000, 'tx_date': '2026-08-01'},\n    {'id': 2, 'region': 'Calamba', 'amount': 225000, 'tx_date': '2026-08-02'},\n])\n\nconfig = {\n    'height': 460,\n    'groupable': True,\n    'pivot': {'enabled': True},\n    'export': {'enabled': True, 'defaultFormat': 'excel', 'formats': ['excel', 'csv', 'json']},\n}\n\napp.layout = html.Div([\n    dqGridDash('my-dash-grid', data=df.to_dict('records'), config=config)\n])\nregister_dqgrid_clientside(app, 'my-dash-grid')\n\nif __name__ == '__main__':\n    app.run(debug=True)",
+        flask: "# Python Flask / Django / FastAPI (bridges/python/dqgrid_web.py)\nfrom flask import Flask, render_template_string\nfrom dqgrid_web import dqGridWeb\n\napp = Flask(__name__)\ndq = dqGridWeb(asset_path='/static/dqgrid')\n\n@app.route('/')\ndef index():\n    rows = [\n        {'id': 1, 'name': 'Dani', 'score': 100, 'joined_date': '2026-08-01'},\n        {'id': 2, 'name': 'Airi Satou', 'score': 94, 'joined_date': '2026-08-05'},\n    ]\n    grid_html = dq.view(rows, {'groupable': True, 'export': {'enabled': True, 'defaultFormat': 'excel'}})\n    return render_template_string('<!doctype html><body>{{ grid|safe }}</body>', grid=grid_html)",
+        streamlit: "# Python Streamlit (bridges/python/dqgrid_web.py)\nimport streamlit as st\nfrom dqgrid_web import dqgrid_streamlit\n\ncss = open('dist/dqgrid.css', encoding='utf-8').read()\njs  = open('dist/dqgrid-core.js', encoding='utf-8').read()  # core, not the loader\n\nrows = [{'id': 1, 'region': 'Jakarta', 'amount': 150000}, {'id': 2, 'region': 'Calamba', 'amount': 225000}]\ndqgrid_streamlit(rows, {'groupable': True, 'pivot': {'enabled': True}}, dqgrid_css=css, dqgrid_js=js)",
+        kivy: "# Python Kivy Native Widget (bridges/python/dqgrid_kivy.py)\nfrom kivy.app import App\nfrom dqgrid_kivy import dqGridKivy\n\nclass MyGridApp(App):\n    def build(self):\n        rows = [\n            {'id': 1, 'name': 'Dani', 'department': 'Engineering', 'score': 100},\n            {'id': 2, 'name': 'Airi Satou', 'department': 'Finance', 'score': 94},\n        ]\n        return dqGridKivy(data=rows)\n\nMyGridApp().run()",
+        desktop: "# Python Native Desktop Window (~20MB RAM via Edge WebView2 / WebKit)\nfrom dqgrid_desktop import open_dqgrid_window\n\nrows = [\n    {'id': 1, 'name': 'Dani', 'region': 'Jakarta', 'amount': 150000, 'tx_date': '2026-08-01'},\n    {'id': 2, 'name': 'Airi Satou', 'region': 'Calamba', 'amount': 225000, 'tx_date': '2026-08-02'},\n]\n\nopen_dqgrid_window(rows, config={\n    'groupable': True,\n    'pivot': {'enabled': True},\n    'export': {'enabled': True, 'defaultFormat': 'excel'}\n})",
+        flutter: "// Flutter Desktop & Mobile (bridges/flutter/dqgrid_flutter.dart)\nimport 'package:flutter/material.dart';\nimport 'dqgrid_flutter.dart';\n\nclass ReportPage extends StatelessWidget {\n  @override\n  Widget build(BuildContext context) {\n    final rows = [\n      {'id': 1, 'name': 'Dani', 'region': 'Jakarta', 'amount': 150000, 'tx_date': '2026-08-01'},\n      {'id': 2, 'name': 'Airi Satou', 'region': 'Calamba', 'amount': 225000, 'tx_date': '2026-08-02'},\n    ];\n    return Scaffold(\n      body: DqGridFlutter(\n        data: rows,\n        config: {'groupable': true, 'pivot': {'enabled': true}, 'export': {'enabled': true, 'defaultFormat': 'excel'}},\n        onRowClick: (row) => debugPrint('Clicked: \$row'),\n      ),\n    );\n  }\n}"
+      };
+
+      var SERVER_SNIPPETS = {
+        php: "// Frontend (dqGrid) + PHP (Laravel / OpenSpout / Parquet)\n$('#my-grid').dqGrid({\n  export: {\n    enabled: true,\n    defaultFormat: 'excel',\n    formats: ['excel', 'parquet', 'csv', 'json'],\n    fileName: 'dqgrid-report',   // <-- custom downloaded file name\n    sheetName: 'Sales Report',   // <-- custom Excel sheet tab name\n    handlers: {\n      parquet: function (ctx) {\n        ctx.grid.showLoader('PHP streaming 2,000,000 rows...');\n        fetch('/api/export/parquet', {\n          method: 'POST',\n          headers: { 'Content-Type': 'application/json' },\n          body: JSON.stringify(ctx.queryState)\n        }).then(r => r.blob()).then(b => {\n          // download blob as ctx.fileName + '.parquet' & ctx.grid.hideLoader()\n        });\n      }\n    }\n  }\n});\n\n// PHP Backend (Laravel StreamedResponse):\n// return response()->streamDownload(function () use ($query) {\n//     $writer = new \\OpenSpout\\Writer\\XLSX\\Writer();\n//     foreach ($query->cursor() as $row) { $writer->addRow(...); }\n// }, 'dqgrid-report.xlsx');",
+        python: "// Frontend (dqGrid) + Python (FastAPI + Polars / PyArrow)\n$('#my-grid').dqGrid({\n  export: {\n    enabled: true,\n    defaultFormat: 'excel',\n    formats: ['excel', 'parquet', 'csv', 'json'],\n    fileName: 'dqgrid-report',   // <-- custom downloaded file name\n    sheetName: 'Sales Report',   // <-- custom Excel sheet tab name\n    handlers: {\n      parquet: function (ctx) {\n        ctx.grid.showLoader('Python Polars building Parquet...');\n        // POST ctx.queryState -> /api/export/parquet (save as ctx.fileName + '.parquet')\n      }\n    }\n  }\n});\n\n# Python FastAPI + Polars example:\n# @app.post('/api/export/parquet')\n# def export_parquet(q: dict):\n#     df = pl.read_database(sql, conn)\n#     buf = io.BytesIO()\n#     df.write_parquet(buf, compression='zstd')\n#     return Response(buf.getvalue(), media_type='application/octet-stream')",
+        nodejs: "// Frontend (dqGrid) + Node.js (Express + ExcelJS / ParquetJS)\n$('#my-grid').dqGrid({\n  export: {\n    enabled: true,\n    defaultFormat: 'excel',\n    formats: ['excel', 'parquet', 'csv', 'json'],\n    fileName: 'dqgrid-report',   // <-- custom downloaded file name\n    sheetName: 'Sales Report',   // <-- custom Excel sheet tab name\n    handlers: {\n      parquet: function (ctx) {\n        ctx.grid.showLoader('Node.js streaming Parquet...');\n        // POST ctx.queryState -> /api/export/parquet (save as ctx.fileName + '.parquet')\n      }\n    }\n  }\n});\n\n// Node.js Express Streaming:\n// app.post('/api/export/excel', async (req, res) => {\n//   const wb = new ExcelJS.stream.xlsx.WorkbookWriter({ stream: res });\n//   for await (const row of dbCursor) { sheet.addRow(row).commit(); }\n//   await wb.commit();\n// });"
+      };
+
+      function runServerExportSim(grid, fmt) {
+        var backend = $('#sim-backend').val() || 'python';
+        var scale = parseInt($('#sim-rows').val(), 10) || 2000000;
+        var labelMap = { php: 'PHP Stream', python: 'Python Polars/PyArrow', nodejs: 'Node.js Stream' };
+        var pct = 0;
+        grid.showLoader(labelMap[backend] + ': Preparing ' + fmt.toUpperCase() + ' (' + fmtNum(scale) + ' rows)... 0%');
+
+        var timer = setInterval(function () {
+          pct += 12;
+          if (pct >= 100) {
+            clearInterval(timer);
+            grid.showLoader(labelMap[backend] + ': Done 100%! Downloading...');
+            // Trigger sample file download so simulation produces an actual file
+            if (fmt === 'excel') {
+              grid.exportData('excel');
+            } else {
+              var sampleContent = JSON.stringify({
+                simulated_backend: backend,
+                format: 'json sample only; no Parquet data was generated',
+                simulated_rows: scale,
+                queryState: grid.getQueryState(),
+                sample_rows: grid.state.rawData.slice(0, 10)
+              }, null, 2);
+              var blob = new Blob([sampleContent], { type: 'application/json' });
+              var url = URL.createObjectURL(blob);
+              var a = document.createElement('a');
+              a.href = url;
+              var fBase = ($('#sim-filename').val() || 'dqgrid-report').trim();
+              a.download = fBase + '-' + backend + '-simulation.json';
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+              setTimeout(function () { grid.hideLoader(); }, 500);
+            }
+          } else {
+            var doneRows = Math.round((pct / 100) * scale);
+            grid.showLoader(labelMap[backend] + ' (' + fmt.toUpperCase() + '): ' + fmtNum(doneRows) + ' / ' + fmtNum(scale) + ' rows (' + pct + '%)');
+          }
+        }, 160);
+      }
+
+      function fmtNum(n) { return fmt.format(n); }
+
+      var SCHEMES = [
+        { id: 'fluent-blue', hex: '#0f6cbd', label: 'Fluent Blue' },
+        { id: 'slate', hex: '#475569', label: 'Slate' },
+        { id: 'teal', hex: '#0d9488', label: 'Teal' },
+        { id: 'emerald', hex: '#059669', label: 'Emerald' },
+        { id: 'indigo', hex: '#4f46e5', label: 'Indigo' },
+        { id: 'cyan', hex: '#0891b2', label: 'Cyan' },
+        { id: 'violet', hex: '#7c3aed', label: 'Violet' },
+        { id: 'amber', hex: '#d97706', label: 'Amber' },
+        { id: 'rose', hex: '#e11d48', label: 'Rose' },
+        { id: 'graphite', hex: '#334155', label: 'Graphite' }
+      ];
+
+      function renderExtraBar(type) {
+        var $bar = $('#ex-extra-bar');
+        if (type === 'bridges') {
+          $bar.css('display', 'flex').html(
+            '<strong>Select Platform:</strong>' +
+            '<button type="button" class="dg-btn dg-btn-active ex-bridge-btn" data-lang="laravel">PHP / Laravel</button>' +
+            '<button type="button" class="dg-btn ex-bridge-btn" data-lang="ci">CodeIgniter</button>' +
+            '<button type="button" class="dg-btn ex-bridge-btn" data-lang="dash">Plotly Dash</button>' +
+            '<button type="button" class="dg-btn ex-bridge-btn" data-lang="flask">Flask / Django</button>' +
+            '<button type="button" class="dg-btn ex-bridge-btn" data-lang="streamlit">Streamlit</button>' +
+            '<button type="button" class="dg-btn ex-bridge-btn" data-lang="kivy">Kivy</button>' +
+            '<button type="button" class="dg-btn ex-bridge-btn" data-lang="desktop">Python Desktop</button>' +
+            '<button type="button" class="dg-btn ex-bridge-btn" data-lang="flutter">Flutter</button>'
+          );
+          $('#ex-code').text(BRIDGE_SNIPPETS.laravel);
+          return;
+        }
+        if (type === 'excelparquet') {
+          $bar.css('display', 'flex').html(
+            '<strong>File Name:</strong>' +
+            '<input type="text" id="sim-filename" class="dg-input" value="dqgrid-report" style="width:140px;" placeholder="Custom file name...">' +
+            '<strong>Backend:</strong>' +
+            '<select id="sim-backend" class="dg-select">' +
+              '<option value="python" selected>Python (Polars / PyArrow)</option>' +
+              '<option value="php">PHP (Laravel / OpenSpout)</option>' +
+              '<option value="nodejs">Node.js (ExcelJS / Parquet)</option>' +
+            '</select>' +
+            '<select id="sim-rows" class="dg-select">' +
+              '<option value="1000000">1,000,000 (1M) rows</option>' +
+              '<option value="2000000" selected>2,000,000 (2M) rows</option>' +
+            '</select>' +
+            '<button type="button" class="dg-btn dg-btn-active" id="sim-run-excel">Simulate Excel Export</button>' +
+            '<button type="button" class="dg-btn dg-btn-active" id="sim-run-parquet">Simulate Parquet Flow (JSON sample)</button>'
+          );
+          $('#ex-code').text(SERVER_SNIPPETS.python);
+          return;
+        }
+        if (type !== 'colorscheme') { $bar.hide().empty(); return; }
+        var btns = SCHEMES.map(function (s) {
+          return '<button type="button" class="dg-btn ex-scheme-btn" data-scheme="' + s.id + '" style="gap:6px;">' +
+            '<span style="width:12px;height:12px;border-radius:3px;background:' + s.hex + ';display:inline-block;"></span>' +
+            s.label + '</button>';
+        }).join('');
+        $bar.css('display', 'flex').html(
+          '<strong>Pick Color:</strong> ' + btns +
+          ' <label style="margin-left:6px;display:inline-flex;align-items:center;gap:4px;">Custom: <input type="color" id="ex-custom-hex" value="#0d9488" style="height:26px;border:none;background:none;cursor:pointer;"></label>'
+        );
+      }
+
+      $(document).on('click', '.ex-scheme-btn', function () {
+        $('#example-grid').dqGrid('setColorScheme', $(this).data('scheme'));
+      });
+      $(document).on('input', '#ex-custom-hex', function () {
+        var inst = $('#example-grid').data('dqGrid');
+        if (inst) inst.setColorScheme('', $(this).val());
+      });
+      $(document).on('input', '#sim-filename', function () {
+        var val = ($(this).val() || 'dqgrid-report').trim();
+        var inst = $('#example-grid').data('dqGrid');
+        if (inst && inst.opts.export) inst.opts.export.fileName = val;
+        var bk = $('#sim-backend').val() || 'python';
+        $('#ex-code').text((SERVER_SNIPPETS[bk] || SERVER_SNIPPETS.python).replace(/dqgrid-report/g, val));
+      });
+      $(document).on('change', '#sim-backend', function () {
+        var val = ($('#sim-filename').val() || 'dqgrid-report').trim();
+        $('#ex-code').text((SERVER_SNIPPETS[$(this).val()] || SERVER_SNIPPETS.python).replace(/dqgrid-report/g, val));
+      });
+      $(document).on('click', '#sim-run-excel', function () {
+        var inst = $('#example-grid').data('dqGrid');
+        if (inst) runServerExportSim(inst, 'excel');
+      });
+      $(document).on('click', '#sim-run-parquet', function () {
+        var inst = $('#example-grid').data('dqGrid');
+        if (inst) runServerExportSim(inst, 'parquet');
+      });
+      $(document).on('click', '.ex-bridge-btn', function () {
+        $('.ex-bridge-btn').removeClass('dg-btn-active');
+        $(this).addClass('dg-btn-active');
+        $('#ex-code').text(BRIDGE_SNIPPETS[$(this).data('lang')] || BRIDGE_SNIPPETS.laravel);
+      });
+
+      function renderReadmeDoc() {
+        var html =
+          '<h2>Overview</h2>' +
+          '<p><strong>dqGrid</strong> is a jQuery data grid library with examples for JavaScript, PHP, and Python integrations. The demo covers virtual scrolling, Pivot Tables, Row Grouping &amp; Subtotals, Count Distinct, date and numeric filters, automatic columns from JSON, color schemes, and styled <code>.xlsx</code> export.</p>' +
+          '<p>Performance and compatibility depend on the browser, data, and integration. Try <a href="studio.html">dqGrid Studio</a> to explore the included large data scenarios in your own environment.</p>' +
+          '<h2>Demo Requirements</h2>' +
+          '<p>This page loads jQuery 3.7.1 from the jQuery CDN, so an internet connection is required unless you change the script URL to a local jQuery copy.</p>' +
+          '<h2>Quick Start</h2>' +
+          '<pre><code>&lt;link rel="stylesheet" href="dist/dqgrid.css"&gt;\n&lt;div id="my-grid"&gt;&lt;/div&gt;\n\n&lt;script src="https://code.jquery.com/jquery-3.7.1.min.js"&gt;&lt;/script&gt;\n&lt;script src="dist/dqgrid.js"&gt;&lt;/script&gt;\n&lt;script&gt;\n  $(\'#my-grid\').dqGrid({\n    theme: \'fluent\',\n    colorScheme: \'fluent-blue\',\n    autoColumns: true,\n    data: [\n      { id: 1, name: \'Dani\', department: \'Engineering\', score: 100, joined_date: \'2026-08-01\' }\n    ]\n  });\n&lt;/script&gt;</code></pre>' +
+          '<h2>Core Options</h2>' +
+          '<table class="doc-table">' +
+            '<thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>' +
+            '<tbody>' +
+              '<tr><td><code>theme</code></td><td>string</td><td><code>\'bootstrap\'</code></td><td><code>\'fluent\'</code>, <code>\'bootstrap\'</code>, <code>\'tailwind\'</code>, or <code>\'jquery-ui\'</code>.</td></tr>' +
+              '<tr><td><code>colorScheme</code></td><td>string</td><td><code>\'\'</code></td><td>10 presets: <code>fluent-blue</code>, <code>slate</code>, <code>teal</code>, <code>emerald</code>, <code>indigo</code>, <code>cyan</code>, <code>violet</code>, <code>amber</code>, <code>rose</code>, <code>graphite</code>.</td></tr>' +
+              '<tr><td><code>accentColor</code></td><td>string</td><td><code>\'\'</code></td><td>Custom hex color (e.g. <code>\'#0d9488\'</code>) with auto-generated tint gradations.</td></tr>' +
+              '<tr><td><code>autoColumns</code></td><td>boolean</td><td><code>true</code></td><td>Auto-builds columns &amp; detects numbers / ISO dates when <code>columns</code> is omitted.</td></tr>' +
+              '<tr><td><code>virtualScroll</code></td><td>boolean</td><td><code>true</code></td><td><code>true</code> for virtual scroll; <code>false</code> for paginated mode.</td></tr>' +
+              '<tr><td><code>searchMode</code></td><td>string</td><td><code>\'column-picker\'</code></td><td><code>\'column-picker\'</code>, <code>\'global\'</code>, <code>\'both\'</code>, or <code>\'none\'</code>.</td></tr>' +
+              '<tr><td><code>columnFilter</code></td><td>boolean</td><td><code>true</code></td><td>Per-column filter inputs under headers.</td></tr>' +
+              '<tr><td><code>sortable</code></td><td>boolean</td><td><code>true</code></td><td>Click header to sort; <code>Shift + Click</code> for multi-column sort.</td></tr>' +
+              '<tr><td><code>resizable</code></td><td>boolean</td><td><code>true</code></td><td>Drag column header right edge to resize.</td></tr>' +
+              '<tr><td><code>colVis</code></td><td>boolean</td><td><code>false</code></td><td>Show <code>Columns</code> visibility toggle dropdown.</td></tr>' +
+              '<tr><td><code>rowSelect</code></td><td>string</td><td><code>\'none\'</code></td><td><code>\'none\'</code>, <code>\'single\'</code>, or <code>\'multi\'</code> (adds checkbox Select All column).</td></tr>' +
+              '<tr><td><code>copyable</code> / <code>copyMenu</code></td><td>boolean</td><td><code>true</code></td><td><code>Ctrl+C</code> copy + toolbar menu (Copy with Headers / Data / Column Names).</td></tr>' +
+              '<tr><td><code>groupable</code> / <code>groupBy</code></td><td>boolean / array</td><td><code>false</code></td><td>Show <code>Group</code> button &amp; drag-to-group panel (<code>groupMode</code> defaults <code>false</code>).</td></tr>' +
+              '<tr><td><code>groupSubtotal</code> / <code>subtotalMode</code></td><td>boolean / string</td><td><code>false</code> / <code>\'group\'</code></td><td>Subtotal per <code>\'group\'</code> or per <code>\'page\'</code> (paginated).</td></tr>' +
+              '<tr><td><code>footerSummary</code></td><td>boolean</td><td><code>false</code></td><td>Sticky <code>TOTAL</code> row at bottom.</td></tr>' +
+              '<tr><td><code>export</code></td><td>object</td><td><code>{ enabled: false }</code></td><td>Split Download Button (<code>defaultFormat: \'csv\' | \'json\'</code>).</td></tr>' +
+              '<tr><td><code>pivot</code></td><td>object</td><td><code>{ enabled: false }</code></td><td>Excel-style Pivot side panel with <code>COUNT DISTINCT</code>.</td></tr>' +
+            '</tbody>' +
+          '</table>' +
+          '<h2>Column Options &amp; Formatting</h2>' +
+          '<ul>' +
+            '<li><code>pinned: \'left\'</code> &mdash; Freeze column on the left during horizontal scroll.</li>' +
+            '<li><code>summary</code> &mdash; <code>\'sum\' | \'avg\' | \'min\' | \'max\' | \'count\' | \'distinct\' | fn</code>.</li>' +
+            '<li><code>format</code> &mdash; <code>\'number\' | \'currency\' | \'percent\'</code> or <code>{ type, decimals, locale, prefix, suffix }</code>.</li>' +
+            '<li><code>dateFormat</code> &mdash; <code>\'YYYY-MM-DD\' | \'DD/MM/YYYY\' | \'DD MMM YYYY\' | \'YYYY-MM-DD HH:mm\'</code>.</li>' +
+          '</ul>' +
+          '<h2>Public Methods</h2>' +
+          '<pre><code>$(\'#my-grid\').dqGrid(\'setData\', newRows);\n$(\'#my-grid\').dqGrid(\'exportData\', \'json\');\n$(\'#my-grid\').dqGrid(\'setColorScheme\', \'teal\');\n$(\'#my-grid\').dqGrid(\'selectAll\');\n$(\'#my-grid\').dqGrid(\'clearSelection\');\n$(\'#my-grid\').dqGrid(\'copyToClipboard\', true);\nvar cols = $(\'#my-grid\').dqGrid(\'getColumnNames\');\nvar sel  = $(\'#my-grid\').dqGrid(\'getSelectedRows\');\n$(\'#my-grid\').dqGrid(\'destroy\');</code></pre>';
+        $('#doc-view').html(html);
+      }
+
+      function loadExample(key) {
+        $('.nav-item').removeClass('active');
+        $('.nav-item[data-ex="' + key + '"]').addClass('active');
+
+        if (key === 'readme') {
+          $('#ex-title').text('dqGrid Documentation');
+          $('#ex-desc').text('A data grid library with examples for JavaScript, PHP, and Python integrations.');
+          renderExtraBar(null);
+          $('#grid-stage, #code-box').hide();
+          renderReadmeDoc();
+          $('#doc-view').show();
+          return;
+        }
+
+        $('#doc-view').hide();
+        $('#grid-stage, #code-box').show();
+        var ex = EXAMPLES[key] || EXAMPLES.basic;
+        $('#ex-title').text(ex.title);
+        $('#ex-desc').text(ex.desc);
+        $('#ex-code').text(ex.code);
+        renderExtraBar(ex.extra);
+        $('#example-grid').dqGrid(ex.opts);
+      }
+
+      $('.nav-item').on('click', function () {
+        loadExample($(this).data('ex'));
+      });
+
+      $('#btn-copy').on('click', function () {
+        var txt = $('#ex-code').text();
+        if (navigator.clipboard) navigator.clipboard.writeText(txt);
+        var $b = $(this).text('Copied!');
+        setTimeout(function () { $b.text('Copy Code'); }, 1200);
+      });
+
+      $(function () {
+        loadExample('basic');
+        if (window.dqGridCompat) {
+          dqGridCompat.verify({
+            onResult: function (rep) {
+              var $p = $('#compat-badge');
+              if (rep.ok && rep.warnings.length === 0) {
+                $p.removeClass('warn').text('Compat OK (auto-removed)');
+              } else {
+                $p.addClass('warn').text('Compat Warning: ' + rep.errors.concat(rep.warnings).join('; '));
+              }
+            }
+          });
+        }
+      });
+    })(jQuery);
+  </script>
+</body>
+</html>
