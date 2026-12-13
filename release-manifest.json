@@ -1,7 +1,7 @@
 {
   "project": "dqGrid",
   "release": "2026.12.12",
-  "packageVersion": "2026.12.12-beta.1",
+  "packageVersion": "2026.12.12-beta.2",
   "license": "Apache-2.0",
   "sourceOfTruth": "src/dqgrid-core.js",
   "buildCommand": "npm run build",
@@ -73,7 +73,7 @@
     },
     {
       "path": "sbom.cdx.json",
-      "sha256": "8c31f3be6de6ce916f13715aef46c3d1f4a868e381277e5e6749f18fadd66f7a",
+      "sha256": "911f9e4e8c8b9308dd7a8dac3f91c1b3b44379155b0d51b20761086bb6fa7a92",
       "generatedFrom": null
     }
   ],
