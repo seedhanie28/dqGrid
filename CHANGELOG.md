@@ -4,6 +4,11 @@
 
 - Synchronized the JavaScript runtime version, generated asset banners, compatibility checker, and release metadata.
 - Added a release version consistency check to prevent publishing mismatched core and distribution artifacts.
+- Made `src/dqgrid-core.js` the build source of truth and replaced the handwritten minifier with esbuild.
+- Hardened grouping, pivot, selection, and filter maps against prototype-key collisions with null-prototype maps.
+- Added remote request timeout, abort-on-replace, stale-response protection, response validation, and escaped error rendering.
+- Added CommonJS, security regression, and Chromium browser E2E tests; synchronized generated assets into the Python package.
+- Hardened Python inline HTML serialization against `</script>` and attribute-breakout payloads.
 
 ## v2026.08.01
 

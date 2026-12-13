@@ -129,6 +129,11 @@
     };
   }
 
+  function scheduleFrame(fn) {
+    var raf = global && global.requestAnimationFrame;
+    return raf ? raf.call(global, fn) : setTimeout(fn, 16);
+  }
+
   function parseHtmlTable($tbl) {
     var cols = [];
     var rows = [];
@@ -143,7 +148,7 @@
       });
     }
     $tbl.find('tbody tr').each(function () {
-      var obj = {};
+      var obj = Object.create(null);
       $(this).find('td').each(function (idx) {
         if (cols[idx]) obj[cols[idx].dataIndx] = $.trim($(this).text());
       });
@@ -213,7 +218,7 @@
         rows: [],
         cols: [],
         values: [],
-        rowSubtotals: {}
+        rowSubtotals: Object.create(null)
       },
       columns: [],
       data: [],
@@ -221,7 +226,9 @@
         url: '',
         method: 'POST',
         postData: null,
-        getData: null
+        getData: null,
+        timeout: 15000,
+        headers: null
       },
       loader: {
         enabled: true,
@@ -246,14 +253,17 @@
       globalSearch: '',
       pickerCol: '__ALL__',
       pickerSearch: '',
-      colFilters: {},
-      hiddenCols: {},
-      selectedRows: {},
-      collapsedGroups: {},
+      colFilters: Object.create(null),
+      hiddenCols: Object.create(null),
+      selectedRows: Object.create(null),
+      collapsedGroups: Object.create(null),
       groupedItems: null,
       groupModeActive: !!(this.opts.groupMode),
       activeCell: null,
-      loading: false
+      loading: false,
+      remoteError: null,
+      remoteRequestId: 0,
+      remoteXhr: null
     };
 
     if (this.opts.autoColumns && (!this.opts.columns || !this.opts.columns.length) && initData.length) {
@@ -300,8 +310,8 @@
           this.state.sortDir = saved.sortModel[0].dir;
         }
       }
-      if (saved.colFilters) this.state.colFilters = saved.colFilters;
-      if (saved.hiddenCols) this.state.hiddenCols = $.extend({}, this.state.hiddenCols, saved.hiddenCols);
+      if (saved.colFilters) this.state.colFilters = $.extend(Object.create(null), saved.colFilters);
+      if (saved.hiddenCols) this.state.hiddenCols = $.extend(Object.create(null), this.state.hiddenCols, saved.hiddenCols);
     } catch (e) {}
   };
 
@@ -509,7 +519,7 @@
       return;
     }
     this.showLoader(label || 'Processing...');
-    requestAnimationFrame(function () {
+    scheduleFrame(function () {
       setTimeout(function () {
         try {
           fn.call(self);
@@ -540,7 +550,7 @@
   };
 
   dqGrid.prototype._computePinnedOffsets = function (leafCols) {
-    var offsets = {};
+    var offsets = Object.create(null);
     var leftAcc = 0;
     for (var i = 0; i < (leafCols || []).length; i++) {
       var c = leafCols[i];
@@ -599,7 +609,7 @@
       return;
     }
 
-    var titleMap = {};
+    var titleMap = Object.create(null);
     allLeaf.forEach(function (c) { titleMap[c.dataIndx] = c.title || c.dataIndx; });
 
     var pills = gFields.map(function (f, idx) {
@@ -619,12 +629,12 @@
     p.rows = Array.isArray(p.rows) ? p.rows : [];
     p.cols = Array.isArray(p.cols) ? p.cols : [];
     p.values = Array.isArray(p.values) ? p.values : [];
-    p.rowSubtotals = p.rowSubtotals || {};
+    p.rowSubtotals = p.rowSubtotals || Object.create(null);
 
-    var colMap = {};
+    var colMap = Object.create(null);
     leafCols.forEach(function (c) { colMap[c.dataIndx] = c; });
 
-    var usedSet = {};
+    var usedSet = Object.create(null);
     p.rows.forEach(function (f) { usedSet[f] = true; });
     p.cols.forEach(function (f) { usedSet[f] = true; });
     p.values.forEach(function (v) { if (v && v.field) usedSet[v.field] = true; });
@@ -717,7 +727,7 @@
         if (Array.isArray(c.colModel) && c.colModel.length) {
           d = Math.max(d, 1 + getDepth(c.colModel));
         }
-      });
+    });
       return d;
     };
 
@@ -996,7 +1006,7 @@
 
     if (mode === 'count') return fmt(len);
     if (mode === 'distinct') {
-      var seen = {};
+    var seen = Object.create(null);
       var uniq = 0;
       for (var d = 0; d < len; d++) {
         var rr = raw[rowIdxList ? rowIdxList[d] : d];
@@ -1036,7 +1046,7 @@
     var sumCols = (this.opts.groupSubtotal && this.opts.subtotalMode !== 'page') ? leafCols.filter(function (c) { return !!c.summary; }) : [];
     var numFmt = typeof Intl !== 'undefined' ? new Intl.NumberFormat('en-US') : null;
 
-    var titleMap = {};
+    var titleMap = Object.create(null);
     leafCols.forEach(function (c) { titleMap[c.dataIndx] = c.title || c.dataIndx; });
 
     var allIdx = new Array(count);
@@ -1048,7 +1058,7 @@
     var buildLevel = function (lvl, idxList, prefixKey) {
       var gf = gFields[lvl];
       var colTitle = titleMap[gf] || gf;
-      var groups = {};
+      var groups = Object.create(null);
       var order = [];
 
       for (var j = 0; j < idxList.length; j++) {
@@ -1078,7 +1088,7 @@
             }
           }
           if (sumCols.length) {
-            var subVals = {};
+            var subVals = Object.create(null);
             for (var sc = 0; sc < sumCols.length; sc++) {
               subVals[sumCols[sc].dataIndx] = self._computeColSummary(sumCols[sc], raw, gRows);
             }
@@ -1113,18 +1123,18 @@
     }
 
     var allLeaf = this._flattenLeafColumns(this.opts.columns, true);
-    var titleMap = {};
+    var titleMap = Object.create(null);
     allLeaf.forEach(function (c) { titleMap[c.dataIndx] = c.title || c.dataIndx; });
 
     var SEP = '\u0001';
-    var groups = {};
-    var rowMeta = {};
+    var groups = Object.create(null);
+    var rowMeta = Object.create(null);
     var rowKeys = [];
-    var colTree = {};
-    var colPaths = {};
-    var rowDistAll = {};
-    var colDistAll = {};
-    var grandDistAll = valSpecs.map(function (vs) { return vs.agg === 'distinct' ? {} : null; });
+    var colTree = Object.create(null);
+    var colPaths = Object.create(null);
+    var rowDistAll = Object.create(null);
+    var colDistAll = Object.create(null);
+    var grandDistAll = valSpecs.map(function (vs) { return vs.agg === 'distinct' ? Object.create(null) : null; });
     var i, r, rf, cf, vf, rParts, cParts, rk, ck, v, num;
 
     for (i = 0; i < count; i++) {
@@ -1137,10 +1147,10 @@
       rk = rParts.join(SEP);
 
       if (!groups[rk]) {
-        groups[rk] = {};
+        groups[rk] = Object.create(null);
         rowMeta[rk] = rParts;
         rowKeys.push(rk);
-        rowDistAll[rk] = valSpecs.map(function (vs) { return vs.agg === 'distinct' ? {} : null; });
+        rowDistAll[rk] = valSpecs.map(function (vs) { return vs.agg === 'distinct' ? Object.create(null) : null; });
       }
 
       if (colFields.length) {
@@ -1149,7 +1159,7 @@
         for (cf = 0; cf < colFields.length; cf++) {
           var cv = String(r[colFields[cf]] == null ? '(Blank)' : r[colFields[cf]]);
           cParts.push(cv);
-          if (!node[cv]) node[cv] = {};
+          if (!node[cv]) node[cv] = Object.create(null);
           node = node[cv];
         }
         ck = cParts.join(SEP);
@@ -1161,7 +1171,7 @@
 
       if (!groups[rk][ck]) {
         groups[rk][ck] = valSpecs.map(function (vs) {
-          return { count: 0, sum: 0, min: null, max: null, distinct: vs.agg === 'distinct' ? {} : null };
+          return { count: 0, sum: 0, min: null, max: null, distinct: vs.agg === 'distinct' ? Object.create(null) : null };
         });
       }
 
@@ -1177,7 +1187,7 @@
           if (rowDistAll[rk][vf]) rowDistAll[rk][vf][sv] = true;
           if (grandDistAll[vf]) grandDistAll[vf][sv] = true;
           var cdKey = ck + SEP + vf;
-          if (!colDistAll[cdKey]) colDistAll[cdKey] = {};
+          if (!colDistAll[cdKey]) colDistAll[cdKey] = Object.create(null);
           colDistAll[cdKey][sv] = true;
         }
         num = Number(v);
@@ -1298,7 +1308,7 @@
     var rowSubtotals = p.rowSubtotals || {};
     var hasSub = rowFields.some(function (rf) { return !!rowSubtotals[rf]; });
 
-    var grandLeafTotals = {};
+    var grandLeafTotals = Object.create(null);
     var grandValTotals = valSpecs.map(function () { return 0; });
 
     var rawPivotRows = rowKeys.map(function (rkName) {
@@ -1450,6 +1460,11 @@
 
     if (this.state.loading) {
       tbodyEl.innerHTML = '<tr><td colspan="' + colSpan + '" class="dg-empty">Loading data...</td></tr>';
+      return;
+    }
+
+    if (this.state.remoteError) {
+      tbodyEl.innerHTML = '<tr><td colspan="' + colSpan + '" class="dg-empty dg-error">' + escHtml(this.state.remoteError) + '</td></tr>';
       return;
     }
 
@@ -1671,38 +1686,77 @@
     var self = this;
     var r = this.opts.remote || {};
     if (!r.url) return;
+
+    var requestId = ++this.state.remoteRequestId;
+    if (this.state.remoteXhr && typeof this.state.remoteXhr.abort === 'function') {
+      try { this.state.remoteXhr.abort(); } catch (ignore) {}
+    }
     this.state.loading = true;
+    this.state.remoteError = null;
     this.showLoader((this.opts.loader && this.opts.loader.text) || 'Loading data...');
     this._renderBody();
 
     var payload = typeof r.postData === 'function' ? r.postData(this.getQueryState()) : this.getQueryState();
-    $.ajax({
+    var isCurrent = function () { return self.state.remoteRequestId === requestId; };
+    var fail = function (message) {
+      if (!isCurrent()) return;
+      self.state.loading = false;
+      self.state.remoteXhr = null;
+      self.state.remoteError = message || 'Unable to load remote data.';
+      self.hideLoader();
+      self._renderBody();
+      self._renderFooter();
+    };
+    var parseResponse = function (res) {
+      var parsed = typeof r.getData === 'function' ? r.getData(res) : res;
+      if (Array.isArray(parsed)) parsed = { data: parsed };
+      if (!parsed || typeof parsed !== 'object') throw new Error('Remote response must be an object or array.');
+      var rows = Array.isArray(parsed.rows) ? parsed.rows : (Array.isArray(parsed.data) ? parsed.data : null);
+      if (!rows) throw new Error('Remote response must contain an array in data or rows.');
+      var total = parsed.totalRecords != null ? parsed.totalRecords : (parsed.total != null ? parsed.total : rows.length);
+      if (typeof total !== 'number' || !isFinite(total) || total < 0) {
+        throw new Error('Remote response total must be a non-negative number.');
+      }
+      return { data: rows, totalRecords: Math.floor(total) };
+    };
+    var ajaxOptions = {
       url: r.url,
       type: r.method || 'POST',
       data: payload,
       dataType: 'json',
+      timeout: Math.max(0, parseInt(r.timeout, 10) || 15000),
+      headers: r.headers || undefined,
       success: function (res) {
-        self.state.loading = false;
-        self.hideLoader();
-        if (typeof r.getData === 'function') {
-          var parsed = r.getData(res) || {};
-          self.state.rawData = parsed.data || [];
-          self.state.totalRecords = parsed.totalRecords != null ? parsed.totalRecords : self.state.rawData.length;
-        } else {
-          self.state.rawData = res.rows || res.data || [];
-          self.state.totalRecords = res.total != null ? res.total : self.state.rawData.length;
+        if (!isCurrent()) return;
+        var parsed;
+        try {
+          parsed = parseResponse(res);
+        } catch (err) {
+          fail(err && err.message ? err.message : 'Invalid remote response.');
+          return;
         }
+        self.state.loading = false;
+        self.state.remoteXhr = null;
+        self.state.remoteError = null;
+        self.hideLoader();
+        self.state.rawData = parsed.data;
+        self.state.totalRecords = parsed.totalRecords;
         self._renderHeader();
         self._renderBody();
         self._renderFooter();
       },
-      error: function () {
-        self.state.loading = false;
-        self.hideLoader();
-        self.state.rawData = [];
-        self._renderBody();
+      error: function (xhr, textStatus) {
+        if (!isCurrent()) return;
+        if (textStatus === 'abort') {
+          fail('Remote request was aborted.');
+        } else if (textStatus === 'timeout') {
+          fail('Remote request timed out.');
+        } else {
+          fail('Remote request failed.');
+        }
       }
-    });
+    };
+    this.state.remoteXhr = $.ajax(ajaxOptions);
   };
 
   dqGrid.prototype._bindEvents = function () {
@@ -1713,7 +1767,7 @@
       if (self.opts.dataMode !== 'local' || !self.opts.virtualScroll) return;
       if (rafPending) return;
       rafPending = true;
-      (global.requestAnimationFrame || function (cb) { return setTimeout(cb, 16); })(function () {
+      scheduleFrame(function () {
         rafPending = false;
         self._renderBody();
       });
@@ -1754,7 +1808,7 @@
     });
 
     this.$wrap.on('click.dqgrid', '.dg-btn-clear', function () {
-      self.state.colFilters = {};
+      self.state.colFilters = Object.create(null);
       self.state.globalSearch = '';
       self.state.pickerSearch = '';
       self.$wrap.find('.dg-col-filter, .dg-picker-input, .dg-global-input').val('');
@@ -1804,7 +1858,7 @@
     // Group Mode toggle, header button, and drag-to-group panel
     var applyGroupChange = function (newFields) {
       self.opts.groupBy = newFields;
-      self.state.collapsedGroups = {};
+      self.state.collapsedGroups = Object.create(null);
       self._renderGroupPanel();
       self._rebuildIndices();
       self._renderHeader();
@@ -1973,7 +2027,7 @@
       if (isNaN(ridx)) return;
       if (self.opts.rowSelect && self.opts.rowSelect !== 'none' && !self.state.pivotActive) {
         if (self.opts.rowSelect === 'single') {
-          self.state.selectedRows = {};
+          self.state.selectedRows = Object.create(null);
           self.state.selectedRows[ridx] = true;
         } else if (self.opts.rowSelect === 'multi') {
           if (self.state.selectedRows[ridx]) delete self.state.selectedRows[ridx];
@@ -2170,7 +2224,7 @@
       self.opts.pivot.rows = [];
       self.opts.pivot.cols = [];
       self.opts.pivot.values = [];
-      self.opts.pivot.rowSubtotals = {};
+      self.opts.pivot.rowSubtotals = Object.create(null);
       applyPivotChange();
     });
 
@@ -2264,7 +2318,7 @@
   dqGrid.prototype.selectAll = function () {
     var indices = this.state.viewIndices;
     var len = indices ? indices.length : this.state.rawData.length;
-    this.state.selectedRows = {};
+    this.state.selectedRows = Object.create(null);
     for (var i = 0; i < len; i++) {
       this.state.selectedRows[indices ? indices[i] : i] = true;
     }
@@ -2272,7 +2326,7 @@
   };
 
   dqGrid.prototype.clearSelection = function () {
-    this.state.selectedRows = {};
+    this.state.selectedRows = Object.create(null);
     this.$wrap.find('.dg-chk-all').prop('checked', false);
     this._renderBody();
   };
@@ -2498,7 +2552,7 @@
         if (gi === -1) cur.push(col.dataIndx);
         else cur.splice(gi, 1);
         self.opts.groupBy = cur;
-        self.state.collapsedGroups = {};
+        self.state.collapsedGroups = Object.create(null);
         self._renderGroupPanel();
         self._rebuildIndices();
         self._renderHeader();
@@ -2518,8 +2572,8 @@
         self._renderBody();
       } else if (act === 'reset-cols' && self._initColsSnapshot) {
         self.opts.columns = self._initColsSnapshot.map(function (c) { return $.extend(true, {}, c); });
-        self.state.hiddenCols = {};
-        self.state.colFilters = {};
+        self.state.hiddenCols = Object.create(null);
+        self.state.colFilters = Object.create(null);
         self.state.sortBy = '';
         self.state.sortModel = [];
         self._rebuildIndices();
@@ -2796,7 +2850,7 @@
         if (fmt === 'json') {
           for (var j = cursor; j < end; j++) {
             var row = getRow(j);
-            var obj = {};
+            var obj = Object.create(null);
             for (var c = 0; c < cols.length; c++) obj[cols[c].dataIndx] = row ? row[cols[c].dataIndx] : null;
             buf.push(JSON.stringify(obj));
           }
@@ -2835,7 +2889,7 @@
         var pct = total ? Math.round((cursor / total) * 100) : 100;
         self.showLoader('Exporting ' + fmt.toUpperCase() + ' (' + pct + '%)...');
         if (cursor < total) {
-          requestAnimationFrame(stepChunk);
+          scheduleFrame(stepChunk);
         } else {
           finishExport();
         }
@@ -2848,6 +2902,11 @@
   };
 
   dqGrid.prototype.destroy = function () {
+    this.state.remoteRequestId++;
+    if (this.state.remoteXhr && typeof this.state.remoteXhr.abort === 'function') {
+      try { this.state.remoteXhr.abort(); } catch (ignore) {}
+    }
+    this.state.remoteXhr = null;
     $(document).off('.dqgrid_' + this._uid);
     $(document).off('.dqgrid_resize_' + this._uid);
     this.$viewport.off('.dqgrid');

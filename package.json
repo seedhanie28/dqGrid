@@ -17,7 +17,11 @@
   "scripts": {
     "build": "node scripts/minify.js && node scripts/check-version.js",
     "check-version": "node scripts/check-version.js",
-    "test": "node scripts/check-version.js && node tests/smoke.test.js"
+    "test:commonjs": "node tests/commonjs.test.js",
+    "test:security": "node tests/security.test.js",
+    "test:smoke": "node tests/smoke.test.js",
+    "test:e2e": "node tests/browser.e2e.test.js",
+    "test": "node scripts/check-version.js && npm run test:commonjs && npm run test:security && npm run test:smoke && npm run test:e2e"
   },
   "keywords": [
     "dqgrid",
@@ -38,5 +42,11 @@
   "homepage": "https://github.com/seedhanie28/dqGrid#readme",
   "peerDependencies": {
     "jquery": ">=1.8.0 <5.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "jquery": "^3.7.1",
+    "jsdom": "^31.3.0",
+    "playwright": "^1.66.0"
   }
 }

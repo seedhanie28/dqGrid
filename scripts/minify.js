@@ -2,125 +2,62 @@
 
 const fs = require('fs');
 const path = require('path');
+const esbuild = require('esbuild');
 
 const root = path.join(__dirname, '..');
 const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const RELEASE_VERSION = String(packageJson.version).split('-')[0];
-const srcPath = path.join(root, 'src', 'dqgrid-core.js');
-const outPath = path.join(root, 'dist', 'dqgrid-core.js');
-const src = fs.readFileSync(srcPath, 'utf8');
+const banner = `/*! dqGrid v${RELEASE_VERSION} | (c) 2026 Dani Anggoro P | Apache-2.0 */\n`;
+const coreBanner = `/*! dqGrid Core v${RELEASE_VERSION} | (c) 2026 Dani Anggoro P | Apache-2.0 | Includes jQuery v3.7.1 (MIT) fallback */\n`;
 
-function minifyJS(code) {
-  let out = '';
-  let i = 0;
-  const n = code.length;
-  let lastNonWs = '';
-  const isWord = (c) => /[a-zA-Z0-9_$]/.test(c);
-  const regexPrev = new Set(['', '(', '[', '{', ',', ';', ':', '=', '!', '&', '|', '?', '+', '-', '*', '/', '%', '~', '^', '<', '>', '\n']);
-
-  while (i < n) {
-    const c = code[i];
-    const next = code[i + 1];
-
-    if (c === '/' && next === '/') {
-      while (i < n && code[i] !== '\n') i++;
-      continue;
-    }
-    if (c === '/' && next === '*') {
-      i += 2;
-      while (i < n && !(code[i] === '*' && code[i + 1] === '/')) i++;
-      i += 2;
-      continue;
-    }
-    if (c === "'" || c === '"') {
-      const q = c;
-      out += c;
-      i++;
-      while (i < n) {
-        const sc = code[i];
-        out += sc;
-        if (sc === '\\' && i + 1 < n) {
-          out += code[i + 1];
-          i += 2;
-          continue;
-        }
-        if (sc === q) { i++; break; }
-        i++;
-      }
-      lastNonWs = q;
-      continue;
-    }
-    if (c === '/' && (regexPrev.has(lastNonWs) || out.endsWith('return') || out.endsWith('typeof'))) {
-      out += c;
-      i++;
-      let inClass = false;
-      while (i < n) {
-        const rc = code[i];
-        out += rc;
-        if (rc === '\\' && i + 1 < n) {
-          out += code[i + 1];
-          i += 2;
-          continue;
-        }
-        if (rc === '[') inClass = true;
-        else if (rc === ']') inClass = false;
-        else if (rc === '/' && !inClass) { i++; break; }
-        i++;
-      }
-      while (i < n && /[gimsuy]/.test(code[i])) { out += code[i]; i++; }
-      lastNonWs = '/';
-      continue;
-    }
-    if (/\s/.test(c)) {
-      let hasNl = false;
-      while (i < n && /\s/.test(code[i])) {
-        if (code[i] === '\n') hasNl = true;
-        i++;
-      }
-      if (i >= n) break;
-      const nxt = code[i];
-      if ((isWord(lastNonWs) && isWord(nxt)) || (lastNonWs === '+' && nxt === '+') || (lastNonWs === '-' && nxt === '-')) {
-        out += ' ';
-      } else if (hasNl && (isWord(lastNonWs) || lastNonWs === ')' || lastNonWs === ']' || lastNonWs === "'" || lastNonWs === '"') && (isWord(nxt) || nxt === '(' || nxt === '[')) {
-        out += '\n';
-      }
-      continue;
-    }
-
-    out += c;
-    lastNonWs = c;
-    i++;
-  }
-  return out;
+async function transformJavaScript(source) {
+  const result = await esbuild.transform(source, {
+    minify: true,
+    target: 'es2015',
+    legalComments: 'inline',
+    sourcemap: false
+  });
+  return result.code;
 }
 
-const banner = `/*! dqGrid Core v${RELEASE_VERSION} | (c) 2026 Dani Anggoro P | Apache-2.0 | Includes jQuery v3.7.1 (MIT) fallback */\n`;
-const jqPath = path.join(root, 'src', 'vendor', 'jquery.min.js');
-const jqFallback = fs.existsSync(jqPath)
-  ? 'if(typeof window!=="undefined"&&!window.jQuery){\n' + fs.readFileSync(jqPath, 'utf8') + '\n}\n'
-  : '';
-const min = banner + jqFallback + minifyJS(src);
-fs.writeFileSync(outPath, min, 'utf8');
-console.log('Core JS Original:', src.length, 'bytes -> Minified:', min.length, 'bytes');
+async function transformCss(source) {
+  const result = await esbuild.transform(source, {
+    loader: 'css',
+    minify: true,
+    legalComments: 'inline',
+    sourcemap: false
+  });
+  return result.code;
+}
 
-// Minify Loader -> dist/dqgrid.min.js
-const loaderSrcPath = path.join(root, 'dist', 'dqgrid.js');
-const loaderOutPath = path.join(root, 'dist', 'dqgrid.min.js');
-const loaderSrc = fs.readFileSync(loaderSrcPath, 'utf8');
-const loaderMin = `/*! dqGrid v${RELEASE_VERSION} | (c) 2026 Dani Anggoro P | Apache-2.0 */\n` + minifyJS(loaderSrc);
-fs.writeFileSync(loaderOutPath, loaderMin, 'utf8');
-console.log('Loader JS Original:', loaderSrc.length, 'bytes -> Minified:', loaderMin.length, 'bytes');
+async function main() {
+  const srcPath = path.join(root, 'src', 'dqgrid-core.js');
+  const outPath = path.join(root, 'dist', 'dqgrid-core.js');
+  const jqPath = path.join(root, 'src', 'vendor', 'jquery.min.js');
+  const source = fs.readFileSync(srcPath, 'utf8');
+  const jqFallback = fs.existsSync(jqPath)
+    ? 'if(typeof window!=="undefined"&&!window.jQuery&&!(typeof module==="object"&&module.exports)){\n' + fs.readFileSync(jqPath, 'utf8') + '\n}\n'
+    : '';
+  const coreMin = await transformJavaScript(jqFallback + source);
+  fs.writeFileSync(outPath, coreBanner + coreMin, 'utf8');
+  console.log('Core JS Original:', source.length, 'bytes -> Minified:', (coreBanner + coreMin).length, 'bytes');
 
-// Minify CSS -> dist/dqgrid.min.css
-const cssSrcPath = path.join(root, 'dist', 'dqgrid.css');
-const cssOutPath = path.join(root, 'dist', 'dqgrid.min.css');
-const cssSrc = fs.readFileSync(cssSrcPath, 'utf8');
-const cssMin = `/*! dqGrid v${RELEASE_VERSION} | (c) 2026 Dani Anggoro P | Apache-2.0 */\n` +
-  cssSrc
-    .replace(/\/\*[\s\S]*?\*\//g, '')
-    .replace(/\s+/g, ' ')
-    .replace(/\s*([{}:;,>+~])\s*/g, '$1')
-    .replace(/;}/g, '}')
-    .trim();
-fs.writeFileSync(cssOutPath, cssMin, 'utf8');
-console.log('CSS Original:', cssSrc.length, 'bytes -> Minified:', cssMin.length, 'bytes');
+  const loaderSrcPath = path.join(root, 'dist', 'dqgrid.js');
+  const loaderOutPath = path.join(root, 'dist', 'dqgrid.min.js');
+  const loaderSource = fs.readFileSync(loaderSrcPath, 'utf8');
+  const loaderMin = await transformJavaScript(loaderSource);
+  fs.writeFileSync(loaderOutPath, banner + loaderMin, 'utf8');
+  console.log('Loader JS Original:', loaderSource.length, 'bytes -> Minified:', (banner + loaderMin).length, 'bytes');
+
+  const cssSrcPath = path.join(root, 'dist', 'dqgrid.css');
+  const cssOutPath = path.join(root, 'dist', 'dqgrid.min.css');
+  const cssSource = fs.readFileSync(cssSrcPath, 'utf8');
+  const cssMin = await transformCss(cssSource);
+  fs.writeFileSync(cssOutPath, banner + cssMin, 'utf8');
+  console.log('CSS Original:', cssSource.length, 'bytes -> Minified:', (banner + cssMin).length, 'bytes');
+}
+
+main().catch(function (err) {
+  console.error(err && err.stack ? err.stack : err);
+  process.exitCode = 1;
+});

@@ -32,9 +32,12 @@ dqGrid/
 ├── src/
 │   └── dqgrid-core.js          # Readable core source
 ├── scripts/
-│   └── minify.js               # Builds dist/dqgrid-core.js & dist/dqgrid.min.css
+│   └── minify.js               # esbuild build from src/dqgrid-core.js
 ├── tests/
-│   └── smoke.test.js           # Zero-dependency Node.js smoke tests
+│   ├── smoke.test.js            # Node.js functional smoke tests
+│   ├── security.test.js         # Security regression guards
+│   ├── commonjs.test.js         # CommonJS/npm import test
+│   └── browser.e2e.test.js      # Chromium browser E2E test
 ├── demo/
 │   ├── index.html              # Docs & interactive examples portal
 │   └── studio.html             # Interactive Studio & 2M-row stress test
@@ -68,6 +71,27 @@ Place `dqgrid.min.css`, `dqgrid.min.js`, and `dqgrid-core.js` in the same folder
 ```
 
 *(If your project already loads jQuery `1.8.x – 4.x`, `$('#my-grid').dqGrid({...})` also works with zero conflict.)*
+
+### npm / CommonJS
+
+```bash
+npm install dqgrid
+```
+
+The package entry point is `dist/dqgrid.js`. In a Node test runner, provide a browser-like DOM (for example JSDOM) and load jQuery before requiring dqGrid:
+
+```js
+const { JSDOM } = require('jsdom');
+const dom = new JSDOM('<!doctype html><html><body></body></html>');
+global.window = dom.window;
+global.document = dom.window.document;
+dom.window.jQuery = require('jquery');
+const dqGrid = require('dqgrid');
+```
+
+The readable source of truth is `src/dqgrid-core.js`. Run `npm run build` to regenerate all JavaScript/CSS distribution files with esbuild. Run `npm test` for version, CommonJS, security, smoke, and Chromium E2E checks.
+
+Remote mode accepts `remote.timeout` (default 15 seconds) and `remote.headers`; requests are aborted when replaced, stale responses are ignored, and responses must contain an array in `data` or `rows`.
 
 ---
 

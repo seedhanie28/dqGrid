@@ -1,5 +1,5 @@
 # dqGrid — AI Quick Reference (llms.txt)
-# jQuery Data Grid | MIT License
+# jQuery Data Grid | Apache-2.0 License
 # Files: dist/dqgrid.css + dist/dqgrid.js (+ optional dist/dqgrid-compat.js)
 
 ## Minimal Plug & Play (Auto-Populate from JSON)
@@ -33,6 +33,7 @@ $('#grid').dqGrid({
 - `copyable`: `true`, `copyMenu`: `true` (toolbar copy menu)
 - `export`: `{ enabled: true, defaultFormat: 'excel', formats: ['excel', 'parquet', 'csv', 'json'], fileName: 'report', sheetName: 'Sheet1', handlers: { parquet: fn } }`
 - `pivot`: `{ enabled: true, active: false, rows: [], cols: [], values: [{ field, agg: 'sum|count|distinct|avg|min|max' }], rowSubtotals: {} }`
+- `remote`: `{ url, method: 'POST', postData, getData, timeout: 15000, headers }`; requests abort on replacement, stale responses are ignored, and `data`/`rows` must be arrays.
 
 ## Column Definition
 `{ title, dataIndx, width, align, visible: true, pinned: 'left', summary: 'sum|avg|min|max|count|distinct', format: { type: 'number|currency|percent', decimals, locale, prefix, suffix }, dateFormat: 'YYYY-MM-DD|DD/MM/YYYY|DD MMM YYYY', colModel: [...] }`
@@ -45,3 +46,9 @@ $('#grid').dqGrid({
 - Python Dash: `bridges/dash/dqgrid_dash.py` -> `dqGridDash(id, data, config)`
 - Python Flask/Django/FastAPI/Streamlit: `bridges/python/dqgrid_web.py` -> `dqGridWeb().view(data, config)` / `dqgrid_streamlit(data, config)`
 - Python Kivy: `bridges/python/dqgrid_kivy.py` -> `dqGridKivy(data=data)`
+
+## Build and Verification
+- Source of truth: `src/dqgrid-core.js`.
+- Build: `npm run build` (esbuild regenerates `dist/`).
+- Full local verification: `npm test` (CommonJS, security, smoke, and Chromium E2E).
+- CommonJS requires a browser-like DOM and jQuery loaded before `require('dqgrid')`.
