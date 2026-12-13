@@ -18,10 +18,11 @@
     "llms-core-index.json",
     "api.schema.json",
     "release-manifest.json",
+    "sbom.cdx.json",
     "docs/"
   ],
   "scripts": {
-    "build": "node scripts/minify.js && node scripts/check-version.js && node scripts/generate-manifest.js",
+    "build": "node scripts/minify.js && node scripts/check-version.js && node scripts/generate-sbom.js && node scripts/generate-manifest.js",
     "check-version": "node scripts/check-version.js",
     "test:commonjs": "node tests/commonjs.test.js",
     "test:security": "node tests/security.test.js",

@@ -49,7 +49,8 @@ const artifactPaths = [
   'dist/dqgrid-compat.js',
   sourcePath,
   'api.schema.json',
-  'llms-core-index.json'
+  'llms-core-index.json',
+  'sbom.cdx.json'
 ];
 const generatedFrom = {
   'dist/dqgrid-core.js': sourcePath,
@@ -79,6 +80,7 @@ const manifest = {
   },
   apiSchema: 'api.schema.json',
   aiIndex: 'llms-core-index.json',
+  sbom: 'sbom.cdx.json',
   sourceMap: 'docs/source-map.md',
   artifacts,
   pythonAssetTargets: [

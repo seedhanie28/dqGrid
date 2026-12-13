@@ -13,6 +13,7 @@
   },
   "apiSchema": "api.schema.json",
   "aiIndex": "llms-core-index.json",
+  "sbom": "sbom.cdx.json",
   "sourceMap": "docs/source-map.md",
   "artifacts": [
     {
@@ -64,6 +65,11 @@
       "path": "llms-core-index.json",
       "sha256": "f24a89ea7654cc366dc63a912bbdbdf42b67a01fdebf798df24c95d0626a63e3",
       "generatedFrom": "src/dqgrid-core.js"
+    },
+    {
+      "path": "sbom.cdx.json",
+      "sha256": "8c31f3be6de6ce916f13715aef46c3d1f4a868e381277e5e6749f18fadd66f7a",
+      "generatedFrom": null
     }
   ],
   "pythonAssetTargets": [

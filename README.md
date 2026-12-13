@@ -45,6 +45,7 @@ dqGrid/
 │   └── studio.html             # Interactive Studio & 2M-row stress test
 ├── api.schema.json              # Structured configuration schema
 ├── release-manifest.json        # Version, source, artifact, and hash manifest
+├── sbom.cdx.json                # CycloneDX dependency inventory
 ├── llms-core-index.json         # Generated function index for AI navigation
 ├── llms.txt                     # Compact AI quick-reference spec
 ├── CHANGELOG.md
