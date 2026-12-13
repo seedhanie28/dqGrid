@@ -4,10 +4,10 @@
 
 **dqGrid** is a lightweight, plug-and-play jQuery data grid library (`dqgrid.js` + `dqgrid-core.js` + `dqgrid.css`) featuring virtual scrolling (1M–2M+ rows), Excel-style Pivot Tables, interactive Row Grouping & Subtotals, Count Distinct, Date/Numeric/IN/Between Popover Filters, Auto-Populate from JSON, 10 Color Schemes, and zero-dependency Styled `.xlsx` Export.
 
-- **Current Version:** `2026.12.12`
+- **Release Line:** `2026.12.12` (npm candidate: `2026.12.12-beta.1`)
 - **GitHub Repository & Full Docs:** [github.com/seedhanie28/dqGrid](https://github.com/seedhanie28/dqGrid) *(check the repo for interactive demos, PHP Laravel/CodeIgniter integration, and full changelog)*
 - **Security:** See [SECURITY.md](SECURITY.md) for private vulnerability reporting and deployment guidance.
-- **jQuery Compatibility:** `1.8.x – 4.x` (supports modern browsers down to Windows 7 Chrome 109 & IE11)
+- **Verified Compatibility:** Chromium/current browser + jQuery `3.7.1`; jQuery `1.8.x`/`4.x`, Chrome 109/Windows 7, and IE11 remain pending dedicated matrix runs. See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 - **Themes:** `fluent` (BlueLight), `bootstrap`, `tailwind`, `jquery-ui`
 - **Color Schemes:** `fluent-blue`, `slate`, `teal`, `emerald`, `indigo`, `cyan`, `violet`, `amber`, `rose`, `graphite` (or any custom `accentColor` hex)
 
@@ -59,10 +59,10 @@ dqGrid/
 Place `dqgrid.min.css`, `dqgrid.min.js`, `dqgrid-core.js`, and `jquery.min.js` in the same folder (`vendor/dqgrid/`), or load from CDN. Works **100% offline** even if jQuery is not installed: the entry loader automatically loads the local jQuery 3.7.1 MIT fallback only when `window.jQuery` is missing.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/dqgrid@2026.12.12/dist/dqgrid.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/dqgrid@2026.12.12-beta.1/dist/dqgrid.min.css">
 <div id="my-grid"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/dqgrid@2026.12.12/dist/dqgrid.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dqgrid@2026.12.12-beta.1/dist/dqgrid.min.js"></script>
 <script>
   dqGrid.mount('#my-grid', {
     theme: 'fluent',
@@ -76,7 +76,7 @@ Place `dqgrid.min.css`, `dqgrid.min.js`, `dqgrid-core.js`, and `jquery.min.js` i
 </script>
 ```
 
-*(If your project already loads jQuery `1.8.x – 4.x`, `$('#my-grid').dqGrid({...})` also works with zero conflict.)*
+*(If your project already loads jQuery, the loader uses the existing instance without replacing it. Version-specific compatibility remains subject to the matrix in `docs/COMPATIBILITY.md`.)*
 
 ### npm / CommonJS
 
