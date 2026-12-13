@@ -18,4 +18,6 @@ bridges/dash/dist/
 
 # PHP / Composer
 vendor/
+!src/vendor/
+!src/vendor/jquery.min.js
 composer.lock
