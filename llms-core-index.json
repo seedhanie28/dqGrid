@@ -1,0 +1,239 @@
+{
+  "project": "dqGrid",
+  "release": "2026.12.12",
+  "sourceOfTruth": "src/dqgrid-core.js",
+  "functions": [
+    {
+      "name": "_stateStorageKey",
+      "line": 295,
+      "kind": "prototype"
+    },
+    {
+      "name": "_loadState",
+      "line": 299,
+      "kind": "prototype"
+    },
+    {
+      "name": "_saveState",
+      "line": 318,
+      "kind": "prototype"
+    },
+    {
+      "name": "_flattenLeafColumns",
+      "line": 330,
+      "kind": "prototype"
+    },
+    {
+      "name": "_init",
+      "line": 346,
+      "kind": "prototype"
+    },
+    {
+      "name": "_renderToolbar",
+      "line": 406,
+      "kind": "prototype"
+    },
+    {
+      "name": "_autoBuildColumns",
+      "line": 491,
+      "kind": "prototype"
+    },
+    {
+      "name": "_runWithLoader",
+      "line": 515,
+      "kind": "prototype"
+    },
+    {
+      "name": "setColorScheme",
+      "line": 533,
+      "kind": "prototype"
+    },
+    {
+      "name": "_computePinnedOffsets",
+      "line": 552,
+      "kind": "prototype"
+    },
+    {
+      "name": "_getGroupFields",
+      "line": 565,
+      "kind": "prototype"
+    },
+    {
+      "name": "_renderGroupPanel",
+      "line": 571,
+      "kind": "prototype"
+    },
+    {
+      "name": "_renderPivotPanel",
+      "line": 625,
+      "kind": "prototype"
+    },
+    {
+      "name": "_activeColumns",
+      "line": 715,
+      "kind": "prototype"
+    },
+    {
+      "name": "_renderHeader",
+      "line": 719,
+      "kind": "prototype"
+    },
+    {
+      "name": "_thHtml",
+      "line": 787,
+      "kind": "prototype"
+    },
+    {
+      "name": "_rebuildIndices",
+      "line": 834,
+      "kind": "prototype"
+    },
+    {
+      "name": "_computeColSummary",
+      "line": 1000,
+      "kind": "prototype"
+    },
+    {
+      "name": "_buildGroupedItems",
+      "line": 1038,
+      "kind": "prototype"
+    },
+    {
+      "name": "_computePivot",
+      "line": 1106,
+      "kind": "prototype"
+    },
+    {
+      "name": "_renderBody",
+      "line": 1454,
+      "kind": "prototype"
+    },
+    {
+      "name": "_renderSummaryFooter",
+      "line": 1620,
+      "kind": "prototype"
+    },
+    {
+      "name": "_renderFooter",
+      "line": 1649,
+      "kind": "prototype"
+    },
+    {
+      "name": "_fetchRemote",
+      "line": 1685,
+      "kind": "prototype"
+    },
+    {
+      "name": "_bindEvents",
+      "line": 1762,
+      "kind": "prototype"
+    },
+    {
+      "name": "_onPageChange",
+      "line": 2287,
+      "kind": "prototype"
+    },
+    {
+      "name": "getQueryState",
+      "line": 2296,
+      "kind": "prototype"
+    },
+    {
+      "name": "getRowData",
+      "line": 2314,
+      "kind": "prototype"
+    },
+    {
+      "name": "selectAll",
+      "line": 2318,
+      "kind": "prototype"
+    },
+    {
+      "name": "clearSelection",
+      "line": 2328,
+      "kind": "prototype"
+    },
+    {
+      "name": "getColumnNames",
+      "line": 2334,
+      "kind": "prototype"
+    },
+    {
+      "name": "copyToClipboard",
+      "line": 2340,
+      "kind": "prototype"
+    },
+    {
+      "name": "setData",
+      "line": 2365,
+      "kind": "prototype"
+    },
+    {
+      "name": "refreshDataAndView",
+      "line": 2378,
+      "kind": "prototype"
+    },
+    {
+      "name": "showLoader",
+      "line": 2389,
+      "kind": "prototype"
+    },
+    {
+      "name": "hideLoader",
+      "line": 2397,
+      "kind": "prototype"
+    },
+    {
+      "name": "_positionPopover",
+      "line": 2401,
+      "kind": "prototype"
+    },
+    {
+      "name": "_openFilterPopover",
+      "line": 2412,
+      "kind": "prototype"
+    },
+    {
+      "name": "_openColMenu",
+      "line": 2485,
+      "kind": "prototype"
+    },
+    {
+      "name": "getSelectedRows",
+      "line": 2587,
+      "kind": "prototype"
+    },
+    {
+      "name": "exportData",
+      "line": 2676,
+      "kind": "prototype"
+    },
+    {
+      "name": "destroy",
+      "line": 2904,
+      "kind": "prototype"
+    }
+  ],
+  "searchHints": {
+    "grouping": [
+      "_buildGroupedItems",
+      "_computeColSummary"
+    ],
+    "pivot": [
+      "_computePivot"
+    ],
+    "remote": [
+      "_fetchRemote",
+      "getQueryState"
+    ],
+    "rendering": [
+      "_renderHeader",
+      "_renderBody",
+      "_renderFooter"
+    ],
+    "lifecycle": [
+      "_init",
+      "destroy"
+    ]
+  }
+}

@@ -2,6 +2,7 @@
 
 const assert = require('assert');
 const fs = require('fs');
+const http = require('http');
 const path = require('path');
 const { chromium } = require('playwright');
 
@@ -21,6 +22,7 @@ const { chromium } = require('playwright');
     const page = await browser.newPage();
     await page.setContent('<!doctype html><html><body><div id="grid"></div><div id="remote-grid"></div></body></html>');
     await page.addStyleTag({ path: path.join(__dirname, '..', 'dist', 'dqgrid.css') });
+    await page.addScriptTag({ path: path.join(__dirname, '..', 'dist', 'jquery.min.js') });
     await page.addScriptTag({ path: path.join(__dirname, '..', 'dist', 'dqgrid-core.js') });
     await page.addScriptTag({ path: path.join(__dirname, '..', 'dist', 'dqgrid-compat.js') });
 
@@ -110,6 +112,35 @@ const { chromium } = require('playwright');
     });
     assert.strictEqual(nonConflict, true, 'existing jQuery must be reused without replacement');
     await existingJqueryPage.close();
+
+    const server = http.createServer(function (req, res) {
+      const fileName = path.basename(String(req.url || '').split('?')[0]);
+      const allowed = ['dqgrid.js', 'dqgrid-core.js', 'jquery.min.js'];
+      if (allowed.indexOf(fileName) !== -1) {
+        res.writeHead(200, { 'Content-Type': 'application/javascript' });
+        res.end(fs.readFileSync(path.join(__dirname, '..', 'dist', fileName)));
+        return;
+      }
+      res.writeHead(200, { 'Content-Type': 'text/html' });
+      res.end('<!doctype html><html><body><div id="fallback-grid"></div></body></html>');
+    });
+    await new Promise(function (resolve) { server.listen(0, '127.0.0.1', resolve); });
+    const port = server.address().port;
+    const fallbackPage = await browser.newPage();
+    try {
+      await fallbackPage.goto('http://127.0.0.1:' + port + '/fallback.html');
+      await fallbackPage.addScriptTag({ url: 'http://127.0.0.1:' + port + '/dqgrid.js' });
+      await fallbackPage.waitForFunction(function () {
+        return window.dqGrid && !window.dqGrid._loading && window.jQuery && window.jQuery.fn && typeof window.jQuery.fn.dqGrid === 'function';
+      });
+      const fallbackReady = await fallbackPage.evaluate(function () {
+        return !!(window.jQuery && window.jQuery.fn && window.jQuery.fn.dqGrid);
+      });
+      assert.strictEqual(fallbackReady, true, 'loader must load the local jQuery fallback when jQuery is absent');
+    } finally {
+      await fallbackPage.close();
+      await new Promise(function (resolve) { server.close(resolve); });
+    }
     console.log('BROWSER E2E TEST PASSED');
   } finally {
     await browser.close();

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dqGrid minimal runtime example</title>
+  <link rel="stylesheet" href="../../dist/dqgrid.css">
+</head>
+<body>
+  <div id="grid"></div>
+  <script src="../../dist/dqgrid.js"></script>
+  <script>
+    dqGrid.mount('#grid', {
+      theme: 'fluent',
+      colorScheme: 'fluent-blue',
+      data: [
+        { id: 1, name: 'Dani', department: 'Engineering', score: 100 },
+        { id: 2, name: 'Airi', department: 'Finance', score: 94 }
+      ]
+    });
+  </script>
+</body>
+</html>

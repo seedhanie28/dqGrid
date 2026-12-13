@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/seedhanie28/dqGrid/releases/2026.12.12/api.schema.json",
+  "title": "dqGrid options",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "theme": { "type": "string", "enum": ["fluent", "bootstrap", "tailwind", "jquery-ui"] },
+    "colorScheme": { "type": "string" },
+    "accentColor": { "type": "string" },
+    "height": { "oneOf": [{ "type": "number" }, { "type": "string" }] },
+    "rowHeight": { "type": "number", "minimum": 1 },
+    "virtualScroll": { "type": "boolean" },
+    "dataMode": { "type": "string", "enum": ["local", "remote"] },
+    "data": { "type": "array" },
+    "columns": { "type": "array", "items": { "$ref": "#/$defs/column" } },
+    "groupBy": { "oneOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }] },
+    "groupSubtotal": { "type": "boolean" },
+    "subtotalMode": { "type": "string", "enum": ["group", "page"] },
+    "remote": { "$ref": "#/$defs/remote" },
+    "pivot": { "$ref": "#/$defs/pivot" },
+    "export": { "$ref": "#/$defs/export" }
+  },
+  "$defs": {
+    "column": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "title": { "type": "string" },
+        "dataIndx": { "type": "string" },
+        "width": { "type": "number", "minimum": 1 },
+        "visible": { "type": "boolean" },
+        "pinned": { "type": "string", "enum": ["left"] },
+        "summary": { "type": "string", "enum": ["sum", "avg", "min", "max", "count", "distinct"] }
+      }
+    },
+    "remote": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["url"],
+      "properties": {
+        "url": { "type": "string", "minLength": 1 },
+        "method": { "type": "string" },
+        "timeout": { "type": "integer", "minimum": 0 },
+        "headers": { "type": "object", "additionalProperties": { "type": "string" } },
+        "postData": {},
+        "getData": {}
+      }
+    },
+    "pivot": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "rows": { "type": "array", "items": { "type": "string" } },
+        "cols": { "type": "array", "items": { "type": "string" } },
+        "values": { "type": "array", "items": { "type": "object" } },
+        "rowSubtotals": { "type": "object" }
+      }
+    },
+    "export": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "defaultFormat": { "type": "string", "enum": ["csv", "json", "excel", "parquet"] },
+        "formats": { "type": "array", "items": { "type": "string" } },
+        "fileName": { "type": "string" },
+        "sheetName": { "type": "string" }
+      }
+    }
+  }
+}

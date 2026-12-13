@@ -78,31 +78,43 @@
   }
 
   var baseDir = resolveBaseDir();
-  var s = document.createElement('script');
-  s.src = baseDir + 'dqgrid-core.js';
-  s.async = false;
+  var head = document.head || document.getElementsByTagName('head')[0] || document.documentElement;
 
-  s.onload = function () {
-    verifyCore();
-    realPlugin = global.jQuery && global.jQuery.fn && global.jQuery.fn.dqGrid;
-    global.dqGrid.mount = function (target, opts) {
-      return global.jQuery(target).dqGrid(opts);
+  function loadCore() {
+    var s = document.createElement('script');
+    s.src = baseDir + 'dqgrid-core.js';
+    s.async = false;
+    s.onload = function () {
+      verifyCore();
+      realPlugin = global.jQuery && global.jQuery.fn && global.jQuery.fn.dqGrid;
+      global.dqGrid.mount = function (target, opts) {
+        return global.jQuery(target).dqGrid(opts);
+      };
+      for (var i = 0; i < jqQueue.length; i++) {
+        realPlugin.apply(jqQueue[i].ctx, jqQueue[i].args);
+      }
+      jqQueue.length = 0;
+      for (var j = 0; j < mountQueue.length; j++) {
+        global.jQuery(mountQueue[j].target).dqGrid(mountQueue[j].opts);
+      }
+      mountQueue.length = 0;
     };
-    for (var i = 0; i < jqQueue.length; i++) {
-      realPlugin.apply(jqQueue[i].ctx, jqQueue[i].args);
-    }
-    jqQueue.length = 0;
-    for (var j = 0; j < mountQueue.length; j++) {
-      global.jQuery(mountQueue[j].target).dqGrid(mountQueue[j].opts);
-    }
-    mountQueue.length = 0;
-  };
+    s.onerror = function () {
+      if (global.console && global.console.error) {
+        global.console.error('dqGrid Error: Could not load dqgrid-core.js from "' + s.src + '". Ensure dqgrid-core.js is in the same folder as dqgrid.js.');
+      }
+    };
+    head.appendChild(s);
+  }
 
-  s.onerror = function () {
-    if (global.console && global.console.error) {
-      global.console.error('dqGrid Error: Could not load dqgrid-core.js from "' + s.src + '". Ensure dqgrid-core.js is in the same folder as dqgrid.js.');
-    }
-  };
-
-  (document.head || document.getElementsByTagName('head')[0] || document.documentElement).appendChild(s);
+  if (global.jQuery) {
+    loadCore();
+  } else {
+    var jqFallback = document.createElement('script');
+    jqFallback.src = baseDir + 'jquery.min.js';
+    jqFallback.async = false;
+    jqFallback.onload = loadCore;
+    jqFallback.onerror = loadCore;
+    head.appendChild(jqFallback);
+  }
 })(typeof window !== 'undefined' ? window : this, typeof window !== 'undefined' ? window.jQuery : null);

@@ -1,0 +1,78 @@
+{
+  "project": "dqGrid",
+  "release": "2026.12.12",
+  "packageVersion": "2026.12.12-beta.1",
+  "license": "Apache-2.0",
+  "sourceOfTruth": "src/dqgrid-core.js",
+  "buildCommand": "npm run build",
+  "buildTool": "esbuild",
+  "runtime": {
+    "core": "dist/dqgrid-core.js",
+    "loader": "dist/dqgrid.js",
+    "offlineJqueryFallback": "dist/jquery.min.js"
+  },
+  "apiSchema": "api.schema.json",
+  "aiIndex": "llms-core-index.json",
+  "sourceMap": "docs/source-map.md",
+  "artifacts": [
+    {
+      "path": "dist/dqgrid-core.js",
+      "sha256": "a9b4c95e319f821cf9935377bec033f9d24ee8f5493ac7594813a7df66e553f4",
+      "generatedFrom": "src/dqgrid-core.js"
+    },
+    {
+      "path": "dist/dqgrid.min.js",
+      "sha256": "92c3b325c1686ee35308b08d5216c73418b6dab1aa13b80d20d89536fffc7058",
+      "generatedFrom": "dist/dqgrid.js"
+    },
+    {
+      "path": "dist/dqgrid.js",
+      "sha256": "0782b1ee758277e48b8393709e3a8a330db2f8573c1a38ef837d0a02282cd805",
+      "generatedFrom": null
+    },
+    {
+      "path": "dist/dqgrid.css",
+      "sha256": "89050adbacea96a4b20dbfdeaef0bebf39ca75237d57a15488456f427249c0ff",
+      "generatedFrom": null
+    },
+    {
+      "path": "dist/dqgrid.min.css",
+      "sha256": "9d9d17ee6613dbf085e44cb1969e5d578e879b821064d67f206a0f65e486a4f7",
+      "generatedFrom": "dist/dqgrid.css"
+    },
+    {
+      "path": "dist/jquery.min.js",
+      "sha256": "d0e7a3cb55a874d9f3c71d0c202d8630cb75710c4f61eda2ca077e667f13a3a7",
+      "generatedFrom": "src/vendor/jquery.min.js"
+    },
+    {
+      "path": "dist/dqgrid-compat.js",
+      "sha256": "0dc831f40bf151211e270ec995594c76f429e5e394bcba10c394f0e00bbf52f2",
+      "generatedFrom": null
+    },
+    {
+      "path": "src/dqgrid-core.js",
+      "sha256": "a82a37e6ebda12b44343d686248b798284a0d12d72d988dd75b4c9ef772eb669",
+      "generatedFrom": null
+    },
+    {
+      "path": "api.schema.json",
+      "sha256": "14cfb49c20f608fb12bb34cc7221d57588aef315510aec27a51d64582fcf26ca",
+      "generatedFrom": null
+    },
+    {
+      "path": "llms-core-index.json",
+      "sha256": "f24a89ea7654cc366dc63a912bbdbdf42b67a01fdebf798df24c95d0626a63e3",
+      "generatedFrom": "src/dqgrid-core.js"
+    }
+  ],
+  "pythonAssetTargets": [
+    "../Release_2026.12.12_Python/dqgrid/assets",
+    "../bridges/python/dqgrid/assets"
+  ],
+  "budgets": {
+    "readableSourceBytes": 121342,
+    "coreBundleBytes": 74587,
+    "note": "Core bundle excludes jQuery; offline fallback is a separate local asset loaded by the loader."
+  }
+}

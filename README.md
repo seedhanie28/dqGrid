@@ -29,6 +29,7 @@ dqGrid/
 │   ├── dqgrid.js               # Entry loader + integrity guard (dev)
 │   ├── dqgrid.min.js           # Minified entry loader + integrity guard (CDN / production)
 │   ├── dqgrid-core.js          # Minified core engine (keep in same folder)
+│   ├── jquery.min.js            # Local offline fallback loaded by the entry loader
 │   └── dqgrid-compat.js        # Optional self-cleaning preflight checker
 ├── src/
 │   └── dqgrid-core.js          # Readable core source
@@ -42,7 +43,10 @@ dqGrid/
 ├── demo/
 │   ├── index.html              # Docs & interactive examples portal
 │   └── studio.html             # Interactive Studio & 2M-row stress test
-├── llms.txt                    # Compact AI quick-reference spec
+├── api.schema.json              # Structured configuration schema
+├── release-manifest.json        # Version, source, artifact, and hash manifest
+├── llms-core-index.json         # Generated function index for AI navigation
+├── llms.txt                     # Compact AI quick-reference spec
 ├── CHANGELOG.md
 └── README.md
 ```
@@ -51,7 +55,7 @@ dqGrid/
 
 ## Quick Start (Zero-Dependency or Existing jQuery)
 
-Place `dqgrid.min.css`, `dqgrid.min.js`, and `dqgrid-core.js` in the same folder (`vendor/dqgrid/`), or load from CDN. Works **100% offline** even if jQuery is not installed (jQuery 3.7.1 MIT fallback is conditionally bundled inside `dqgrid-core.js` and only runs if `window.jQuery` is missing):
+Place `dqgrid.min.css`, `dqgrid.min.js`, `dqgrid-core.js`, and `jquery.min.js` in the same folder (`vendor/dqgrid/`), or load from CDN. Works **100% offline** even if jQuery is not installed: the entry loader automatically loads the local jQuery 3.7.1 MIT fallback only when `window.jQuery` is missing.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/dqgrid@2026.12.12/dist/dqgrid.min.css">
@@ -90,7 +94,9 @@ dom.window.jQuery = require('jquery');
 const dqGrid = require('dqgrid');
 ```
 
-The readable source of truth is `src/dqgrid-core.js`. Run `npm run build` to regenerate all JavaScript/CSS distribution files with esbuild. Run `npm test` for version, CommonJS, security, smoke, compatibility-preflight, and Chromium E2E checks. PHP CI additionally runs Composer validation, PHP lint, and the PHP bridge security regression test.
+The readable source of truth is `src/dqgrid-core.js`. Run `npm run build` to regenerate all JavaScript/CSS distribution files, the release manifest, and the AI function index with esbuild. Run `npm test` for version, CommonJS, security, smoke, compatibility-preflight, and Chromium E2E checks. PHP CI additionally runs Composer validation, PHP lint, and the PHP bridge security regression test.
+
+The canonical release map is [docs/source-map.md](docs/source-map.md). The machine-readable release metadata is [release-manifest.json](release-manifest.json), and the configuration contract is [api.schema.json](api.schema.json).
 
 Remote mode accepts `remote.timeout` (default 15 seconds) and `remote.headers`; requests are aborted when replaced, stale responses are ignored, and responses must contain an array in `data` or `rows`.
 

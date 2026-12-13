@@ -8,7 +8,8 @@ const root = path.join(__dirname, '..');
 const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const RELEASE_VERSION = String(packageJson.version).split('-')[0];
 const banner = `/*! dqGrid v${RELEASE_VERSION} | (c) 2026 Dani Anggoro P | Apache-2.0 */\n`;
-const coreBanner = `/*! dqGrid Core v${RELEASE_VERSION} | (c) 2026 Dani Anggoro P | Apache-2.0 | Includes jQuery v3.7.1 (MIT) fallback */\n`;
+const coreBanner = `/*! dqGrid Core v${RELEASE_VERSION} | (c) 2026 Dani Anggoro P | Apache-2.0 */\n`;
+const fallbackBanner = `/*! dqGrid jQuery fallback v3.7.1 | (c) 2026 Dani Anggoro P | MIT */\n`;
 
 async function transformJavaScript(source) {
   const result = await esbuild.transform(source, {
@@ -33,14 +34,16 @@ async function transformCss(source) {
 async function main() {
   const srcPath = path.join(root, 'src', 'dqgrid-core.js');
   const outPath = path.join(root, 'dist', 'dqgrid-core.js');
-  const jqPath = path.join(root, 'src', 'vendor', 'jquery.min.js');
   const source = fs.readFileSync(srcPath, 'utf8');
-  const jqFallback = fs.existsSync(jqPath)
-    ? 'if(typeof window!=="undefined"&&!window.jQuery&&!(typeof module==="object"&&module.exports)){\n' + fs.readFileSync(jqPath, 'utf8') + '\n}\n'
-    : '';
-  const coreMin = await transformJavaScript(jqFallback + source);
+  const coreMin = await transformJavaScript(source);
   fs.writeFileSync(outPath, coreBanner + coreMin, 'utf8');
   console.log('Core JS Original:', source.length, 'bytes -> Minified:', (coreBanner + coreMin).length, 'bytes');
+
+  const jqPath = path.join(root, 'src', 'vendor', 'jquery.min.js');
+  const fallbackOutPath = path.join(root, 'dist', 'jquery.min.js');
+  const fallbackSource = fs.readFileSync(jqPath, 'utf8');
+  fs.writeFileSync(fallbackOutPath, fallbackBanner + fallbackSource, 'utf8');
+  console.log('jQuery fallback:', fallbackSource.length, 'bytes ->', (fallbackBanner + fallbackSource).length, 'bytes');
 
   const loaderSrcPath = path.join(root, 'dist', 'dqgrid.js');
   const loaderOutPath = path.join(root, 'dist', 'dqgrid.min.js');

@@ -14,16 +14,21 @@
     "CHANGELOG.md",
     "SECURITY.md",
     "CONTRIBUTING.md",
-    "llms.txt"
+    "llms.txt",
+    "llms-core-index.json",
+    "api.schema.json",
+    "release-manifest.json",
+    "docs/"
   ],
   "scripts": {
-    "build": "node scripts/minify.js && node scripts/check-version.js",
+    "build": "node scripts/minify.js && node scripts/check-version.js && node scripts/generate-manifest.js",
     "check-version": "node scripts/check-version.js",
     "test:commonjs": "node tests/commonjs.test.js",
     "test:security": "node tests/security.test.js",
+    "test:schema": "node tests/schema.test.js",
     "test:smoke": "node tests/smoke.test.js",
     "test:e2e": "node tests/browser.e2e.test.js",
-    "test": "node scripts/check-version.js && npm run test:commonjs && npm run test:security && npm run test:smoke && npm run test:e2e"
+    "test": "node scripts/check-version.js && npm run test:schema && npm run test:commonjs && npm run test:security && npm run test:smoke && npm run test:e2e"
   },
   "keywords": [
     "dqgrid",

@@ -11,6 +11,9 @@
 - Hardened Python inline HTML serialization against `</script>` and attribute-breakout payloads.
 - Hardened the PHP bridge JSON/DOM-ID context and added Composer, PHP lint, and PHP security gates to CI.
 - Added security reporting, contribution, and release-verification guidance for maintainers and AI-assisted changes.
+- Split the offline jQuery fallback into `dist/jquery.min.js`; the loader still loads it automatically, reducing the core bundle to about 75 KB.
+- Added `release-manifest.json`, `api.schema.json`, `llms-core-index.json`, a source-to-artifact map, and a manifest/hash regression test.
+- Added a minimal runtime-only demo separate from the documentation portal.
 
 ## v2026.08.01
 
