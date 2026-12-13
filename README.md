@@ -6,6 +6,7 @@
 
 - **Current Version:** `2026.12.12`
 - **GitHub Repository & Full Docs:** [github.com/seedhanie28/dqGrid](https://github.com/seedhanie28/dqGrid) *(check the repo for interactive demos, PHP Laravel/CodeIgniter integration, and full changelog)*
+- **Security:** See [SECURITY.md](SECURITY.md) for private vulnerability reporting and deployment guidance.
 - **jQuery Compatibility:** `1.8.x – 4.x` (supports modern browsers down to Windows 7 Chrome 109 & IE11)
 - **Themes:** `fluent` (BlueLight), `bootstrap`, `tailwind`, `jquery-ui`
 - **Color Schemes:** `fluent-blue`, `slate`, `teal`, `emerald`, `indigo`, `cyan`, `violet`, `amber`, `rose`, `graphite` (or any custom `accentColor` hex)
@@ -89,7 +90,7 @@ dom.window.jQuery = require('jquery');
 const dqGrid = require('dqgrid');
 ```
 
-The readable source of truth is `src/dqgrid-core.js`. Run `npm run build` to regenerate all JavaScript/CSS distribution files with esbuild. Run `npm test` for version, CommonJS, security, smoke, and Chromium E2E checks.
+The readable source of truth is `src/dqgrid-core.js`. Run `npm run build` to regenerate all JavaScript/CSS distribution files with esbuild. Run `npm test` for version, CommonJS, security, smoke, compatibility-preflight, and Chromium E2E checks. PHP CI additionally runs Composer validation, PHP lint, and the PHP bridge security regression test.
 
 Remote mode accepts `remote.timeout` (default 15 seconds) and `remote.headers`; requests are aborted when replaced, stale responses are ignored, and responses must contain an array in `data` or `rows`.
 

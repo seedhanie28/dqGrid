@@ -28,5 +28,14 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Run browser E2E
         run: npm run test:e2e
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer
+      - name: Validate Composer bridge
+        run: composer validate --strict --no-check-publish
+      - name: Run PHP syntax and security tests
+        run: php -l integrations/php/dqGrid.php && php -l integrations/php/Laravel/dqGridServiceProvider.php && php tests/php-bridge.test.php
       - name: Publish to npm
         run: npm publish --provenance --access public

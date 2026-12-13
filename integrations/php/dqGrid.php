@@ -143,13 +143,18 @@ class dqGrid
 
         $merged['data'] = array_values($data);
 
-        $jsonFlags = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES;
+        $jsonFlags = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES |
+            JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
         if (defined('JSON_INVALID_UTF8_SUBSTITUTE')) {
             $jsonFlags |= JSON_INVALID_UTF8_SUBSTITUTE;
         }
         $configJson = json_encode($merged, $jsonFlags);
         if ($configJson === false) {
             $configJson = '{}';
+        }
+        $gridIdJson = json_encode($gridId, $jsonFlags);
+        if ($gridIdJson === false) {
+            $gridIdJson = '"dqgrid"';
         }
 
         $safeId = htmlspecialchars($gridId, ENT_QUOTES, 'UTF-8');
@@ -161,10 +166,19 @@ class dqGrid
                 $out .= '<script src="' . htmlspecialchars($jqueryCdn, ENT_QUOTES, 'UTF-8') . '"></script>' . "\n";
                 $out .= '<script src="' . htmlspecialchars($assetPath . '/dqgrid.js', ENT_QUOTES, 'UTF-8') . '"></script>' . "\n";
             } elseif ($autoJquery) {
-                $jsUrl = json_encode($assetPath . '/dqgrid.js');
-                $jqUrl = json_encode($jqueryCdn);
+                $jsUrl = json_encode($assetPath . '/dqgrid.js', $jsonFlags);
+                $jqUrl = json_encode($jqueryCdn, $jsonFlags);
+                if ($jsUrl === false) {
+                    $jsUrl = '"/vendor/dqgrid/dqgrid.js"';
+                }
+                if ($jqUrl === false) {
+                    $jqUrl = '"https://code.jquery.com/jquery-3.7.1.min.js"';
+                }
                 $out .= '<div id="' . $safeId . '"></div>' . "\n";
-                $out .= "<script>\n(function(w){\n  function ls(u,cb){var s=document.createElement('script');s.src=u;s.onload=cb;document.head.appendChild(s);}\n  function boot(){ if(w.jQuery && w.jQuery.fn && w.jQuery.fn.dqGrid){ w.jQuery(function(\$){ \$('#{$safeId}').dqGrid({$configJson}); }); } else { ls({$jsUrl}, function(){ w.jQuery(function(\$){ \$('#{$safeId}').dqGrid({$configJson}); }); }); } }\n  if (w.jQuery) boot(); else ls({$jqUrl}, boot);\n})(window);\n</script>\n";
+                $out .= "<script>\n(function(w){\n";
+                $out .= "  function ls(u,cb){var s=document.createElement('script');s.src=u;s.onload=cb;document.head.appendChild(s);}\n";
+                $out .= "  function boot(){ if(w.jQuery && w.jQuery.fn && w.jQuery.fn.dqGrid){ w.jQuery(function(\$){ \$(document.getElementById(" . $gridIdJson . ")).dqGrid(" . $configJson . "); }); } else { ls(" . $jsUrl . ", function(){ w.jQuery(function(\$){ \$(document.getElementById(" . $gridIdJson . ")).dqGrid(" . $configJson . "); }); }); } }\n";
+                $out .= "  if (w.jQuery) boot(); else ls(" . $jqUrl . ", boot);\n})(window);\n</script>\n";
                 return $out;
             } else {
                 $out .= '<script src="' . htmlspecialchars($assetPath . '/dqgrid.js', ENT_QUOTES, 'UTF-8') . '"></script>' . "\n";
@@ -172,7 +186,7 @@ class dqGrid
         }
 
         $out .= '<div id="' . $safeId . '"></div>' . "\n";
-        $out .= "<script>\n(function(\$) {\n  \$(function() {\n    \$('#" . $safeId . "').dqGrid(" . $configJson . ");\n  });\n})(jQuery);\n</script>\n";
+        $out .= "<script>\n(function(\$) {\n  \$(function() {\n    \$(document.getElementById(" . $gridIdJson . ")).dqGrid(" . $configJson . ");\n  });\n})(jQuery);\n</script>\n";
 
         return $out;
     }

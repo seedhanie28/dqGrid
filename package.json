@@ -12,6 +12,8 @@
     "NOTICE",
     "README.md",
     "CHANGELOG.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
     "llms.txt"
   ],
   "scripts": {

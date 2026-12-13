@@ -1,0 +1,25 @@
+# Contributing to dqGrid
+
+## Source and generated files
+
+The source of truth for the JavaScript engine is `src/dqgrid-core.js`. Do not hand-edit generated core files in `dist/` or Python assets. Run:
+
+```bash
+npm install
+npm run build
+npm test
+```
+
+The build uses esbuild. The test suite covers version consistency, CommonJS, security regressions, prototype-like grouping/pivot keys, remote request races, compatibility preflight, jQuery non-conflict, 1M-row smoke behavior, and Chromium E2E.
+
+PHP bridge changes must also pass:
+
+```bash
+composer validate --strict --no-check-publish
+php -l integrations/php/dqGrid.php
+php tests/php-bridge.test.php
+```
+
+## Pull requests
+
+Describe the user-visible behavior, security impact, compatibility impact, and test commands used. Update `CHANGELOG.md`, `README.md`, or `llms.txt` when the public API or release workflow changes. Do not publish npm or Composer artifacts from an unreviewed local change.

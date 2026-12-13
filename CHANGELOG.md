@@ -9,6 +9,8 @@
 - Added remote request timeout, abort-on-replace, stale-response protection, response validation, and escaped error rendering.
 - Added CommonJS, security regression, and Chromium browser E2E tests; synchronized generated assets into the Python package.
 - Hardened Python inline HTML serialization against `</script>` and attribute-breakout payloads.
+- Hardened the PHP bridge JSON/DOM-ID context and added Composer, PHP lint, and PHP security gates to CI.
+- Added security reporting, contribution, and release-verification guidance for maintainers and AI-assisted changes.
 
 ## v2026.08.01
 
