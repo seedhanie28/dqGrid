@@ -16,7 +16,7 @@ Run npm @('test')
 Run npm @('publish', '--access', 'public', '--tag', 'latest')
 
 Set-Location $pyDir
-Run python @('-m', 'build', '--no-isolation', '--outdir', $pyDist, '.')
+Run python @('-m', 'build', '--outdir', $pyDist, '.')
 $artifacts = @(Get-ChildItem $pyDist -File | Where-Object { $_.Name -match [regex]::Escape($pyVersion) })
 if ($artifacts.Count -eq 0) { throw "Artefak Python $pyVersion tidak ditemukan." }
 Run python (@('-m', 'twine', 'check') + $artifacts.FullName)

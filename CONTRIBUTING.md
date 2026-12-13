@@ -14,7 +14,7 @@ For Python changes, run:
 
 ```bash
 python -m unittest discover -s tests/python -p 'test_*.py'
-python -m build --no-isolation --outdir .tmp-python-dist python
+python -m build --outdir .tmp-python-dist python
 python -m twine check .tmp-python-dist/*
 ```
 

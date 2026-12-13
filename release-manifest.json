@@ -23,7 +23,7 @@
   "python": {
     "source": "python",
     "version": "2026.12.12.2",
-    "buildCommand": "python -m build --no-isolation python"
+    "buildCommand": "python -m build python"
   },
   "artifacts": [
     {

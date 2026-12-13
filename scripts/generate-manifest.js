@@ -95,7 +95,7 @@ const manifest = {
   python: {
     source: 'python',
     version: pythonVersionMatch ? pythonVersionMatch[1] : null,
-    buildCommand: 'python -m build --no-isolation python'
+    buildCommand: 'python -m build python'
   },
   artifacts,
   pythonAssetTargets: [
