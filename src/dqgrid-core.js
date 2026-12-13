@@ -1,5 +1,5 @@
 /*!
- * dqGrid v2026.08.01
+ * dqGrid v2026.12.12
  * Lightweight Virtual-Scroll Data Grid + Pivot Table + Multi-Mode Filter
  * jQuery Compatibility: 1.8.x - 4.x
  */
@@ -16,7 +16,7 @@
     throw new Error('dqGrid requires jQuery (1.8.x - 4.x).');
   }
 
-  var VERSION = '2026.08.01';
+  var VERSION = '2026.12.12';
   var JQUERY_SUPPORT = '1.8.x - 4.x';
 
   function escHtml(val) {

@@ -1,5 +1,10 @@
 # Changelog
 
+## v2026.12.12
+
+- Synchronized the JavaScript runtime version, generated asset banners, compatibility checker, and release metadata.
+- Added a release version consistency check to prevent publishing mismatched core and distribution artifacts.
+
 ## v2026.08.01
 
 - **Architecture**: Split into 3 core files (`dqgrid.js` entry loader + `dqgrid-core.js` minified engine + `dqgrid.css` / `dqgrid.min.css`), plus readable source in `src/dqgrid-core.js` and `scripts/minify.js`.

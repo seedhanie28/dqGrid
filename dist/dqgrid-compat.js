@@ -1,5 +1,5 @@
 /*!
- * dqGrid Compat Preflight Checker v2026.08.01
+ * dqGrid Compat Preflight Checker v2026.12.12
  * Verifies jQuery (1.8.x - 4.x), dqgrid.css, and browser APIs.
  * Automatically removes itself from DOM & global scope once dqGrid loads cleanly.
  */

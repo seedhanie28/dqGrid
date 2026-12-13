@@ -4,6 +4,8 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..');
+const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+const RELEASE_VERSION = String(packageJson.version).split('-')[0];
 const srcPath = path.join(root, 'src', 'dqgrid-core.js');
 const outPath = path.join(root, 'dist', 'dqgrid-core.js');
 const src = fs.readFileSync(srcPath, 'utf8');
@@ -92,7 +94,7 @@ function minifyJS(code) {
   return out;
 }
 
-const banner = '/*! dqGrid Core v2026.12.12 | (c) 2026 Dani Anggoro P | Apache-2.0 | Includes jQuery v3.7.1 (MIT) fallback */\n';
+const banner = `/*! dqGrid Core v${RELEASE_VERSION} | (c) 2026 Dani Anggoro P | Apache-2.0 | Includes jQuery v3.7.1 (MIT) fallback */\n`;
 const jqPath = path.join(root, 'src', 'vendor', 'jquery.min.js');
 const jqFallback = fs.existsSync(jqPath)
   ? 'if(typeof window!=="undefined"&&!window.jQuery){\n' + fs.readFileSync(jqPath, 'utf8') + '\n}\n'
@@ -105,7 +107,7 @@ console.log('Core JS Original:', src.length, 'bytes -> Minified:', min.length, '
 const loaderSrcPath = path.join(root, 'dist', 'dqgrid.js');
 const loaderOutPath = path.join(root, 'dist', 'dqgrid.min.js');
 const loaderSrc = fs.readFileSync(loaderSrcPath, 'utf8');
-const loaderMin = '/*! dqGrid v2026.12.12 | (c) 2026 Dani Anggoro P | Apache-2.0 */\n' + minifyJS(loaderSrc);
+const loaderMin = `/*! dqGrid v${RELEASE_VERSION} | (c) 2026 Dani Anggoro P | Apache-2.0 */\n` + minifyJS(loaderSrc);
 fs.writeFileSync(loaderOutPath, loaderMin, 'utf8');
 console.log('Loader JS Original:', loaderSrc.length, 'bytes -> Minified:', loaderMin.length, 'bytes');
 
@@ -113,7 +115,7 @@ console.log('Loader JS Original:', loaderSrc.length, 'bytes -> Minified:', loade
 const cssSrcPath = path.join(root, 'dist', 'dqgrid.css');
 const cssOutPath = path.join(root, 'dist', 'dqgrid.min.css');
 const cssSrc = fs.readFileSync(cssSrcPath, 'utf8');
-const cssMin = '/*! dqGrid v2026.12.12 | (c) 2026 Dani Anggoro P | Apache-2.0 */\n' +
+const cssMin = `/*! dqGrid v${RELEASE_VERSION} | (c) 2026 Dani Anggoro P | Apache-2.0 */\n` +
   cssSrc
     .replace(/\/\*[\s\S]*?\*\//g, '')
     .replace(/\s+/g, ' ')
