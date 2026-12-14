@@ -51,7 +51,7 @@ $('#grid').dqGrid({
 - Source of truth: `src/dqgrid-core.js`.
 - Build: `npm run build` (esbuild regenerates `dist/`).
 - Manifest: `release-manifest.json`; schema: `api.schema.json`; function index: `llms-core-index.json`.
-- SBOM: `sbom.cdx.json` in CycloneDX format.
+- SBOM: `sbom.cdx.json` (npm), `python/dqgrid/sbom.cdx.json` (Python), and `integrations/php/sbom.cdx.json` (Composer), all CycloneDX format.
 - Compatibility: `docs/COMPATIBILITY.md`; support: `SUPPORT.md`; stability: `API-STABILITY.md`; backward compatibility: `BACKWARD-COMPATIBILITY.md`; migration: `MIGRATION.md`.
 - Full local verification: `npm test` (CommonJS, security, smoke, and Chromium E2E).
 - Clean distribution verification: `npm run test:clean-install` (npm tarball, Python wheel, and Composer path install when Composer is available).

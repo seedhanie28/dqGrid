@@ -1,0 +1,103 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "dqgrid-python",
+      "version": "2026.12.12.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    }
+  },
+  "properties": [
+    {
+      "name": "dqgrid:runtime-dependencies",
+      "value": "none"
+    },
+    {
+      "name": "dqgrid:source",
+      "value": "python/pyproject.toml"
+    }
+  ],
+  "components": [
+    {
+      "type": "library",
+      "name": "dash",
+      "scope": "optional",
+      "purl": "pkg:pypi/dash",
+      "properties": [
+        {
+          "name": "dqgrid:requirement",
+          "value": "dash>=2.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "dqgrid",
+      "scope": "optional",
+      "purl": "pkg:pypi/dqgrid",
+      "properties": [
+        {
+          "name": "dqgrid:requirement",
+          "value": "dqgrid*"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "kivy",
+      "scope": "optional",
+      "purl": "pkg:pypi/kivy",
+      "properties": [
+        {
+          "name": "dqgrid:requirement",
+          "value": "kivy>=2.1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pywebview",
+      "scope": "optional",
+      "purl": "pkg:pypi/pywebview",
+      "properties": [
+        {
+          "name": "dqgrid:requirement",
+          "value": "pywebview>=4.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "setuptools",
+      "scope": "build",
+      "purl": "pkg:pypi/setuptools",
+      "properties": [
+        {
+          "name": "dqgrid:requirement",
+          "value": "setuptools>=61.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "streamlit",
+      "scope": "optional",
+      "purl": "pkg:pypi/streamlit",
+      "properties": [
+        {
+          "name": "dqgrid:requirement",
+          "value": "streamlit>=1.20.0"
+        }
+      ]
+    }
+  ]
+}

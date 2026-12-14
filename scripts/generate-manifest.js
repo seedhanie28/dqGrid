@@ -55,7 +55,9 @@ const artifactPaths = [
   sourcePath,
   'api.schema.json',
   'llms-core-index.json',
-  'sbom.cdx.json'
+  'sbom.cdx.json',
+  'python/dqgrid/sbom.cdx.json',
+  'integrations/php/sbom.cdx.json'
 ];
 const generatedFrom = {
   'dist/dqgrid-core.js': sourcePath,
@@ -95,8 +97,10 @@ const manifest = {
   python: {
     source: 'python',
     version: pythonVersionMatch ? pythonVersionMatch[1] : null,
-    buildCommand: 'python -m build python'
+    buildCommand: 'python -m build python',
+    sbom: 'python/dqgrid/sbom.cdx.json'
   },
+  phpSbom: 'integrations/php/sbom.cdx.json',
   artifacts,
   pythonAssetTargets: [
     'python/dqgrid/assets',

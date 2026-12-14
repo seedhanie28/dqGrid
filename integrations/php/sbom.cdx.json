@@ -1,0 +1,42 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "seedhanie28/dqgrid",
+      "version": "2026.12.12",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    }
+  },
+  "properties": [
+    {
+      "name": "dqgrid:runtime-dependencies",
+      "value": "platform-only"
+    },
+    {
+      "name": "dqgrid:source",
+      "value": "composer.json"
+    }
+  ],
+  "components": [
+    {
+      "type": "platform",
+      "name": "php",
+      "version": ">=7.4",
+      "properties": [
+        {
+          "name": "dqgrid:requirement",
+          "value": ">=7.4"
+        }
+      ]
+    }
+  ]
+}

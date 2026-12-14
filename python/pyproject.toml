@@ -29,4 +29,4 @@ desktop = ["pywebview>=4.0"]
 include = ["dqgrid*"]
 
 [tool.setuptools.package-data]
-dqgrid = ["assets/*"]
+dqgrid = ["assets/*", "sbom.cdx.json"]

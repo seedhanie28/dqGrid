@@ -14,6 +14,8 @@ assert.strictEqual(manifest.sourceOfTruth, 'src/dqgrid-core.js');
 assert.strictEqual(manifest.apiSchema, 'api.schema.json');
 assert.strictEqual(manifest.python.source, 'python');
 assert.strictEqual(manifest.python.version, '2026.12.12.2');
+assert.strictEqual(manifest.python.sbom, 'python/dqgrid/sbom.cdx.json');
+assert.strictEqual(manifest.phpSbom, 'integrations/php/sbom.cdx.json');
 assert.strictEqual(index.sourceOfTruth, manifest.sourceOfTruth);
 assert(schema.properties.remote, 'schema should describe remote options');
 assert(schema.properties.pivot, 'schema should describe pivot options');

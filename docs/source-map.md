@@ -10,7 +10,9 @@ src/dqgrid-core.js is the only editable JavaScript engine source.
 | dist/dqgrid.css | dist/dqgrid.min.css | Browser/npm/Python |
 | api.schema.json | No generated copy | AI tools, config validation |
 | python/dqgrid/__init__.py | Python wheel/sdist and integration CI | PyPI bridge |
+| python/dqgrid/sbom.cdx.json | Generated from python/pyproject.toml | Python dependency inventory |
 | PHP integrations/php/dqGrid.php | No generated copy | Composer bridge |
+| integrations/php/sbom.cdx.json | Generated from composer.json | PHP dependency inventory |
 
 Run npm run build after source changes. It regenerates distribution files, the release manifest, and the compact core function index. Run npm test before publishing.
 

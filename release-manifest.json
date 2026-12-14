@@ -23,8 +23,10 @@
   "python": {
     "source": "python",
     "version": "2026.12.12.2",
-    "buildCommand": "python -m build python"
+    "buildCommand": "python -m build python",
+    "sbom": "python/dqgrid/sbom.cdx.json"
   },
+  "phpSbom": "integrations/php/sbom.cdx.json",
   "artifacts": [
     {
       "path": "dist/dqgrid-core.js",
@@ -79,6 +81,16 @@
     {
       "path": "sbom.cdx.json",
       "sha256": "911f9e4e8c8b9308dd7a8dac3f91c1b3b44379155b0d51b20761086bb6fa7a92",
+      "generatedFrom": null
+    },
+    {
+      "path": "python/dqgrid/sbom.cdx.json",
+      "sha256": "4a85a08b75408dde2757a1862df1d78f224290f1f32241130cf8f152ace533d4",
+      "generatedFrom": null
+    },
+    {
+      "path": "integrations/php/sbom.cdx.json",
+      "sha256": "95b84182aa9e81a281ba4f0c435c0bf6f3bed7c667929c5e700d8afbfad36e45",
       "generatedFrom": null
     }
   ],
