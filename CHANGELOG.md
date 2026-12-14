@@ -1,6 +1,7 @@
 # Changelog
 
 ## v2026.12.12
+- Added a commercial support baseline with community, standard, and priority tiers; paid SLA targets require a written agreement.
 
 - Synchronized the JavaScript runtime version, generated asset banners, compatibility checker, and release metadata.
 - Added a release version consistency check to prevent publishing mismatched core and distribution artifacts.
