@@ -20,6 +20,12 @@ python -m twine check .tmp-python-dist/*
 
 The build uses esbuild. The test suite covers version consistency, CommonJS, security regressions, prototype-like grouping/pivot keys, remote request races, compatibility preflight, jQuery non-conflict, 1M-row smoke behavior, and Chromium E2E.
 
+The clean-install gate is run with:
+
+```bash
+npm run test:clean-install
+```
+
 PHP bridge changes must also pass:
 
 ```bash

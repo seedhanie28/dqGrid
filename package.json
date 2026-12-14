@@ -30,6 +30,7 @@
     "check-version": "node scripts/check-version.js",
     "test:commonjs": "node tests/commonjs.test.js",
     "test:security": "node tests/security.test.js",
+    "test:clean-install": "node tests/clean-install.test.js",
     "test:schema": "node tests/schema.test.js",
     "test:smoke": "node tests/smoke.test.js",
     "test:e2e": "node tests/browser.e2e.test.js",
