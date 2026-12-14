@@ -7,7 +7,7 @@
 - **Release Line:** `2026.12.12` (npm candidate: `2026.12.12-beta.2`)
 - **GitHub Repository & Full Docs:** [github.com/seedhanie28/dqGrid](https://github.com/seedhanie28/dqGrid) *(check the repo for interactive demos, PHP Laravel/CodeIgniter integration, and full changelog)*
 - **Security:** See [SECURITY.md](SECURITY.md) for private vulnerability reporting and deployment guidance.
-- **Verified Compatibility:** Chromium/current browser + jQuery `3.7.1`; jQuery `1.8.x`/`4.x`, Chrome 109/Windows 7, and IE11 remain pending dedicated matrix runs. See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
+- **Verified Compatibility:** Chromium/current browser with jQuery `1.8.3`, `3.7.1`, and `4.0.0`; Chrome 109/Windows 7 and IE11 remain pending dedicated legacy-browser runs. See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 - **Themes:** `fluent` (BlueLight), `bootstrap`, `tailwind`, `jquery-ui`
 - **Color Schemes:** `fluent-blue`, `slate`, `teal`, `emerald`, `indigo`, `cyan`, `violet`, `amber`, `rose`, `graphite` (or any custom `accentColor` hex)
 

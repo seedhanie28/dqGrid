@@ -113,6 +113,34 @@ const { chromium } = require('playwright');
     assert.strictEqual(nonConflict, true, 'existing jQuery must be reused without replacement');
     await existingJqueryPage.close();
 
+    const jqueryCompatibilityFixtures = [
+      { label: 'jQuery 1.8.3', version: '1.8.3', url: 'https://code.jquery.com/jquery-1.8.3.min.js' },
+      { label: 'jQuery 4.0.0', version: '4.0.0', url: 'https://code.jquery.com/jquery-4.0.0.min.js' }
+    ];
+    for (const fixture of jqueryCompatibilityFixtures) {
+      const compatibilityPage = await browser.newPage();
+      try {
+        await compatibilityPage.setContent('<!doctype html><html><body><div id="compat-grid"></div></body></html>');
+        const response = await fetch(fixture.url);
+        assert.strictEqual(response.ok, true, fixture.label + ' fixture must be downloadable');
+        await compatibilityPage.addScriptTag({ content: await response.text() });
+        await compatibilityPage.addScriptTag({ path: path.join(__dirname, '..', 'dist', 'dqgrid-core.js') });
+        const compatibilityResult = await compatibilityPage.evaluate(function () {
+          var jq = window.jQuery;
+          var grid = new window.dqGrid(document.getElementById('compat-grid'), {
+            data: [{ name: 'compatibility', amount: 1 }],
+            columns: [{ title: 'Name', dataIndx: 'name' }, { title: 'Amount', dataIndx: 'amount' }]
+          });
+          return { version: jq.fn.jquery, plugin: typeof jq.fn.dqGrid, rows: grid.state.rawData.length };
+        });
+        assert.strictEqual(compatibilityResult.version, fixture.version, fixture.label + ' must load the expected version');
+        assert.strictEqual(compatibilityResult.plugin, 'function', fixture.label + ' must register dqGrid');
+        assert.strictEqual(compatibilityResult.rows, 1, fixture.label + ' must initialize the grid');
+      } finally {
+        await compatibilityPage.close();
+      }
+    }
+
     const server = http.createServer(function (req, res) {
       const fileName = path.basename(String(req.url || '').split('?')[0]);
       const allowed = ['dqgrid.js', 'dqgrid-core.js', 'jquery.min.js'];
