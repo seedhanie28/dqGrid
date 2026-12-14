@@ -38,6 +38,7 @@ jobs:
 
   python:
     strategy:
+      fail-fast: false
       matrix:
         include:
           - python-version: '3.8'
